@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>帮助与支持 · Solpage</title>
+  <style>
+  :root {
+    color-scheme: light;
+    --paper: #FAF7F0;
+    --ink: #1C1B18;
+    --muted: #5E564B;
+    --seal: #B8430A;
+    --rule: #D9CDBB;
+    --surface: #F3EBDE;
+    --sans: "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+    --serif: "Noto Serif CJK SC", "Songti SC", "STSong", "Georgia", serif;
+  }
+  html:lang(zh-Hant) {
+    --sans: "Noto Sans CJK TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+    --serif: "Noto Serif CJK TC", "Songti TC", "Georgia", serif;
+  }
+  html:lang(en) {
+    --sans: system-ui, sans-serif;
+    --serif: "Iowan Old Style", "Palatino", "Georgia", serif;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.78 var(--sans); }
+  a { color: var(--seal); text-underline-offset: .24em; overflow-wrap: anywhere; }
+  a:hover { text-decoration-thickness: .13em; }
+  :focus-visible { outline: 2px solid var(--seal); outline-offset: 4px; }
+  .wrap { width: min(74rem, calc(100% - clamp(2rem, 10vw, 9rem))); margin-inline: auto; }
+  .masthead { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap;
+    gap: .6rem 1rem; padding-block: 1rem; border-bottom: 1px solid var(--rule); }
+  .brand { display: inline-flex; align-items: center; gap: .7rem;
+    text-decoration: none; color: var(--ink); font: 700 1.45rem/1.4 var(--serif); }
+  .seal { display: inline-grid; place-items: center; min-width: 2rem; height: 2rem; padding: 0 .2rem;
+    color: var(--paper); background: var(--seal); border-radius: .15rem; font: 700 .96rem/1 var(--serif); }
+  .languages { display: flex; flex-wrap: wrap; align-items: center; gap: .15rem .35rem; }
+  .languages button { font: 500 .83rem/1.3 var(--sans); border: 1px solid transparent; border-radius: .2rem;
+    padding: .35rem .52rem; min-height: 2.75rem; color: var(--muted); background: transparent; cursor: pointer; }
+  .languages button:hover { background: var(--surface); }
+  .languages button[aria-pressed="true"] { color: var(--seal); border-color: var(--seal); font-weight: 700; }
+  .hero { padding-block: clamp(2.5rem, 8vw, 5.75rem) clamp(1.9rem, 5vw, 3.75rem); border-bottom: 2px solid var(--ink); }
+  h1, h2, h3 { font-family: var(--serif); line-height: 1.18; text-wrap: balance; }
+  h1 { margin: 0; font-size: clamp(2.7rem, 7vw, 5.5rem); font-weight: 700; letter-spacing: -.035em; }
+  .intro { margin: 1.15rem 0 0; max-width: 42rem; font-size: clamp(1.05rem, 1.8vw, 1.25rem); color: var(--muted); }
+  .revision { display: inline-block; margin-top: 1.35rem; color: var(--muted); font-size: .875rem; }
+  .columns { display: grid; grid-template-columns: minmax(10rem, 1fr) minmax(0, 3fr); gap: clamp(2rem, 7vw, 6rem); }
+  .contents { padding-block: 2rem; align-self: start; }
+  .contents h2 { margin: 0 0 .4rem; color: var(--muted); font: 700 .92rem/1.4 var(--sans); }
+  .contents ol { margin: 0; padding: 0; list-style: none; }
+  .contents a { display: block; padding-block: .4rem; font-size: .95rem; }
+  .prose { max-width: 47rem; min-width: 0; overflow-wrap: anywhere; }
+  .prose section { padding-block: 1.85rem; border-bottom: 1px solid var(--rule); scroll-margin-top: 1rem; }
+  .prose section:last-child { border-bottom: 0; }
+  h2 { font-size: clamp(1.55rem, 3vw, 2.15rem); margin: 0 0 .75rem; }
+  p { margin: .85em 0 0; }
+  p:first-of-type { margin-top: 0; }
+  .contact { padding: clamp(1rem, 3vw, 1.5rem); background: var(--surface); border-inline-start: 3px solid var(--seal); }
+  .contact p + p { margin-top: .75em; }
+  .contact a { display: inline-block; min-height: 2.75rem; padding-block: .5rem; }
+  .placeholder { color: var(--muted); font-size: .875rem; }
+  .footer { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem;
+    flex-wrap: wrap; padding-block: 1.1rem 1.5rem; border-top: 1px solid var(--rule); color: var(--muted); font-size: .93rem; }
+  code { font-size: .91em; }
+  @media (max-width: 48rem) {
+    .columns { grid-template-columns: minmax(0, 1fr); gap: 0; }
+    .contents { padding-block: 1.25rem; border-bottom: 1px solid var(--rule); }
+    .contents ol { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+      column-gap: 1rem; }
+  }
+  </style>
+</head>
+<body>
+<header class="wrap masthead">
+  <div class="brand"><span class="seal" data-seal aria-hidden="true">S</span><span data-brand>Solpage</span></div>
+  <div class="languages" role="group" aria-label="语言" hidden>
+    <button type="button" lang="zh-Hans" data-lang="zh-Hans" aria-pressed="true">简体中文</button>
+    <button type="button" lang="zh-Hant" data-lang="zh-Hant" aria-pressed="false">繁體中文</button>
+    <button type="button" lang="en" data-lang="en" aria-pressed="false">English</button>
+  </div>
+</header>
+<main class="wrap">
+  <article data-article lang="zh-Hans" data-language-label="语言">
+    <header class="hero">
+      <h1>帮助与支持</h1>
+      <p class="intro">备份、换手机、语音转写与电脑访问的使用说明。</p>
+    </header>
+    <div class="columns">
+      <nav class="contents" aria-labelledby="zh-Hans-contents">
+        <h2 id="zh-Hans-contents">目录</h2>
+        <ol>
+          <li><a href="#zh-Hans-section-1">换手机前先备份</a></li>
+          <li><a href="#zh-Hans-section-2">保护备份和口令</a></li>
+          <li><a href="#zh-Hans-section-3">录音与转写</a></li>
+          <li><a href="#zh-Hans-section-4">在电脑上打开 Solpage</a></li>
+          <li><a href="#zh-Hans-section-5">报告问题</a></li>
+          <li><a href="#zh-Hans-section-6">联系方式</a></li>
+        </ol>
+      </nav>
+      <div class="prose">
+        <section id="zh-Hans-section-1">
+          <h2>换手机前先备份</h2>
+          <p>在「我的 → 数据 → 导出备份」导出文件，将它复制到自己能访问的电脑或存储位置。新手机在「导入备份」中选择文件。Solpage 支持 <code>.zip</code>、<code>.rijibkp</code> 和旧版 <code>.rijibak</code> 文件，也可用 ZIP 在 Android 和 iPhone 间迁移。</p>
+        </section>
+        <section id="zh-Hans-section-2">
+          <h2>保护备份和口令</h2>
+          <p>默认 ZIP 未加密，任何拿到文件的人都能打开。若选择 <code>.rijibkp</code>，导入需要相同的口令。口令只在本机使用且不会保存，遗忘后无法恢复。确认备份可访问后再卸载 App 或清除数据。</p>
+        </section>
+        <section id="zh-Hans-section-3">
+          <h2>录音与转写</h2>
+          <p>在「我的 → 语音识别」检查 Apple 系统端侧转写是否开启，并选择与录音一致的语言。支持简体中文、繁体中文和英语。iOS 可能需要下载该语言的 Apple 系统资源。录音留在设备上，可在本机重新转写。</p>
+        </section>
+        <section id="zh-Hans-section-4">
+          <h2>在电脑上打开 Solpage</h2>
+          <p>将手机和电脑连到同一可信 Wi-Fi，在「我的 → 电脑访问」打开服务。使用 App 显示的地址与临时访问码，只允许首个接入会话。让 App 保持前台，局域网连接使用 HTTP。</p>
+        </section>
+        <section id="zh-Hans-section-5">
+          <h2>报告问题</h2>
+          <p>描述问题发生前的操作、App 版本和 iOS 版本。「我的 → 复制诊断信息」只会在本机产生统计文字。检查内容后再决定是否随反馈发送，请勿附上备份、API Key、口令或私人记录。</p>
+        </section>
+        <section id="zh-Hans-section-6">
+          <h2>联系方式</h2>
+          <div class="contact">
+            <a data-support-email hidden></a>
+            <p><a data-support-portal href="https://github.com/Mxturl/solpage/issues" rel="noopener noreferrer">通过 GitHub Issues 提交问题与反馈</a></p>
+          </div>
+        </section>
+      </div>
+    </div>
+    <footer class="footer">
+      <span data-brand>Solpage</span>
+      <a data-peer href="privacy.html">隐私说明</a>
+    </footer>
+  </article>
+  <article data-article lang="zh-Hant" data-language-label="語言" hidden>
+    <header class="hero">
+      <h1>說明與支援</h1>
+      <p class="intro">備份、換手機、語音轉錄與電腦存取的使用說明。</p>
+    </header>
+    <div class="columns">
+      <nav class="contents" aria-labelledby="zh-Hant-contents">
+        <h2 id="zh-Hant-contents">目錄</h2>
+        <ol>
+          <li><a href="#zh-Hant-section-1">換手機前先備份</a></li>
+          <li><a href="#zh-Hant-section-2">保護備份和密碼</a></li>
+          <li><a href="#zh-Hant-section-3">錄音和轉錄</a></li>
+          <li><a href="#zh-Hant-section-4">在電腦上使用 Solpage</a></li>
+          <li><a href="#zh-Hant-section-5">回報問題</a></li>
+          <li><a href="#zh-Hant-section-6">聯絡方式</a></li>
+        </ol>
+      </nav>
+      <div class="prose">
+        <section id="zh-Hant-section-1">
+          <h2>換手機前先備份</h2>
+          <p>在「我的 → 資料 → 匯出備份」匯出檔案，並複製到自己可以存取的電腦或儲存位置。在新手機的「匯入備份」選擇檔案。Solpage 支援 <code>.zip</code>、<code>.rijibkp</code> 和舊版 <code>.rijibak</code>，也可用 ZIP 在 Android 與 iPhone 之間移轉。</p>
+        </section>
+        <section id="zh-Hant-section-2">
+          <h2>保護備份和密碼</h2>
+          <p>預設 ZIP 未加密，取得檔案的人都可開啟。如果選擇 <code>.rijibkp</code>，匯入時需要相同的密碼。密碼只在本機使用且不會儲存，遺忘後無法復原。解除安裝或清除資料前，請先確認能存取備份。</p>
+        </section>
+        <section id="zh-Hant-section-3">
+          <h2>錄音和轉錄</h2>
+          <p>在「我的 → 語音辨識」確認 Apple 裝置端轉錄已開啟，並選取與錄音相符的語言。支援簡體中文、繁體中文和英語。iOS 可能需要下載該語言的 Apple 系統資源。錄音留在裝置上，可在本機重新轉錄。</p>
+        </section>
+        <section id="zh-Hant-section-4">
+          <h2>在電腦上使用 Solpage</h2>
+          <p>將手機和電腦連到同一個可信任的 Wi-Fi，在「我的 → 電腦存取」開啟服務。使用 App 顯示的網址和臨時存取碼，只允許第一個連線工作階段。App 須保持前景，區域網路連線使用 HTTP。</p>
+        </section>
+        <section id="zh-Hant-section-5">
+          <h2>回報問題</h2>
+          <p>說明發生問題前的操作、App 版本與 iOS 版本。「我的 → 複製診斷資訊」只在本機產生統計文字。請先檢查內容，再決定是否一併傳送。請勿附上備份、API 金鑰、密碼或私人記錄。</p>
+        </section>
+        <section id="zh-Hant-section-6">
+          <h2>聯絡方式</h2>
+          <div class="contact">
+            <a data-support-email hidden></a>
+            <p><a data-support-portal href="https://github.com/Mxturl/solpage/issues" rel="noopener noreferrer">透過 GitHub Issues 回報問題與意見</a></p>
+          </div>
+        </section>
+      </div>
+    </div>
+    <footer class="footer">
+      <span data-brand>Solpage</span>
+      <a data-peer href="privacy.html">隱私權政策</a>
+    </footer>
+  </article>
+  <article data-article lang="en" data-language-label="Language" hidden>
+    <header class="hero">
+      <h1>Help &amp; Support</h1>
+      <p class="intro">How to back up your records, move to a new phone, transcribe audio, and use Solpage on a computer.</p>
+    </header>
+    <div class="columns">
+      <nav class="contents" aria-labelledby="en-contents">
+        <h2 id="en-contents">On this page</h2>
+        <ol>
+          <li><a href="#en-section-1">Back up before switching phones</a></li>
+          <li><a href="#en-section-2">Keep backups and passwords safe</a></li>
+          <li><a href="#en-section-3">Record and transcribe</a></li>
+          <li><a href="#en-section-4">Use Solpage on a computer</a></li>
+          <li><a href="#en-section-5">Report an issue</a></li>
+          <li><a href="#en-section-6">Contact</a></li>
+        </ol>
+      </nav>
+      <div class="prose">
+        <section id="en-section-1">
+          <h2>Back up before switching phones</h2>
+          <p>Go to Profile → Data → Export backup. Copy the file to a computer or storage location you can access. On your new phone, choose it under Import backup. Solpage supports <code>.zip</code>, <code>.rijibkp</code>, and older <code>.rijibak</code> files. ZIP backups can move between Android and iPhone.</p>
+        </section>
+        <section id="en-section-2">
+          <h2>Keep backups and passwords safe</h2>
+          <p>Anyone with the default unencrypted ZIP can open it. To import a <code>.rijibkp</code> backup, you need the same password you used to create it. Solpage only uses that password on your device and never saves it. Check that you can access your backup before uninstalling the app or clearing data.</p>
+        </section>
+        <section id="en-section-3">
+          <h2>Record and transcribe</h2>
+          <p>In Profile → Speech recognition, turn on Apple’s on-device recognition and select the language in your recording. Solpage supports Simplified Chinese, Traditional Chinese, and English. iOS may need to download Apple’s speech resources for the selected language. You can retry transcription on your device.</p>
+        </section>
+        <section id="en-section-4">
+          <h2>Use Solpage on a computer</h2>
+          <p>Connect both devices to the same trusted Wi-Fi network. In Profile → Computer access, turn on the service and use the address and temporary access code shown in the app. Keep Solpage in the foreground. The first connected session can read and edit records over local HTTP.</p>
+        </section>
+        <section id="en-section-5">
+          <h2>Report an issue</h2>
+          <p>Include the steps leading to the issue, your app version, and your iOS version. Profile → Copy diagnostics produces a summary on your phone. Review the summary before sharing it. Keep backups, API keys, passwords, and private entries out of support messages.</p>
+        </section>
+        <section id="en-section-6">
+          <h2>Contact</h2>
+          <div class="contact">
+            <a data-support-email hidden></a>
+            <p><a data-support-portal href="https://github.com/Mxturl/solpage/issues" rel="noopener noreferrer">Open an issue on GitHub Issues</a></p>
+          </div>
+        </section>
+      </div>
+    </div>
+    <footer class="footer">
+      <span data-brand>Solpage</span>
+      <a data-peer href="privacy.html">Privacy Policy</a>
+    </footer>
+  </article>
+</main>
+<script>
+  const BRAND_NAME = {
+    "zh-Hans": "Solpage",
+    "zh-Hant": "Solpage",
+    "en": "Solpage"
+  };
+  // Set SUPPORT_EMAIL to an email alias if you want a direct mailto link alongside GitHub Issues.
+  const SUPPORT_EMAIL = "";
+  const SUPPORT_PORTAL = "https://github.com/Mxturl/solpage/issues";
+  const DOMAIN = "mxturl.github.io/solpage";
+
+  const picker = document.querySelector(".languages");
+  const buttons = [...picker.querySelectorAll("button")];
+  const articles = [...document.querySelectorAll("[data-article]")];
+  const hasEmail = SUPPORT_EMAIL.includes("@");
+
+  function applyLanguage(requested) {
+    const language = Object.hasOwn(BRAND_NAME, requested) ? requested : "zh-Hans";
+    const active = articles.find(article => article.lang === language);
+    document.documentElement.lang = language;
+    document.title = active.querySelector("h1").textContent + " · " + BRAND_NAME[language];
+    picker.setAttribute("aria-label", active.dataset.languageLabel);
+
+    document.querySelectorAll("[data-brand]").forEach(node => {
+      node.textContent = BRAND_NAME[language];
+    });
+    document.querySelectorAll("[data-seal]").forEach(node => {
+      node.textContent = [...BRAND_NAME[language]][0];
+    });
+    buttons.forEach(button => button.setAttribute("aria-pressed", button.dataset.lang === language));
+    articles.forEach(article => { article.hidden = article !== active; });
+
+    active.querySelectorAll("[data-peer]").forEach(link => {
+      const target = new URL(link.getAttribute("href"), location.href);
+      target.searchParams.set("lang", language);
+      link.href = target.href;
+    });
+    active.querySelectorAll("[data-support-email]").forEach(link => {
+      link.textContent = SUPPORT_EMAIL;
+      link.href = hasEmail ? "mailto:" + SUPPORT_EMAIL : "";
+      link.hidden = !hasEmail;
+    });
+    active.querySelectorAll("[data-support-portal]").forEach(link => {
+      link.href = SUPPORT_PORTAL;
+      link.hidden = false;
+    });
+  }
+
+  function languageInURL() {
+    return new URL(location.href).searchParams.get("lang");
+  }
+
+  picker.hidden = false;
+  picker.addEventListener("click", event => {
+    const button = event.target.closest("button[data-lang]");
+    if (!button) return;
+    const url = new URL(location.href);
+    url.searchParams.set("lang", button.dataset.lang);
+    url.hash = "";
+    // Some browsers restrict history writes when the file is opened directly from disk.
+    try { history.replaceState(null, "", url); } catch { /* The visible language still changes. */ }
+    applyLanguage(button.dataset.lang);
+  });
+  addEventListener("popstate", () => applyLanguage(languageInURL()));
+  applyLanguage(languageInURL());
+</script>
+</body>
+</html>

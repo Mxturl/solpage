@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>隐私说明 · Solpage</title>
+  <style>
+  :root {
+    color-scheme: light;
+    --paper: #FAF7F0;
+    --ink: #1C1B18;
+    --muted: #5E564B;
+    --seal: #B8430A;
+    --rule: #D9CDBB;
+    --surface: #F3EBDE;
+    --sans: "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+    --serif: "Noto Serif CJK SC", "Songti SC", "STSong", "Georgia", serif;
+  }
+  html:lang(zh-Hant) {
+    --sans: "Noto Sans CJK TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+    --serif: "Noto Serif CJK TC", "Songti TC", "Georgia", serif;
+  }
+  html:lang(en) {
+    --sans: system-ui, sans-serif;
+    --serif: "Iowan Old Style", "Palatino", "Georgia", serif;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.78 var(--sans); }
+  a { color: var(--seal); text-underline-offset: .24em; overflow-wrap: anywhere; }
+  a:hover { text-decoration-thickness: .13em; }
+  :focus-visible { outline: 2px solid var(--seal); outline-offset: 4px; }
+  .wrap { width: min(74rem, calc(100% - clamp(2rem, 10vw, 9rem))); margin-inline: auto; }
+  .masthead { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap;
+    gap: .6rem 1rem; padding-block: 1rem; border-bottom: 1px solid var(--rule); }
+  .brand { display: inline-flex; align-items: center; gap: .7rem;
+    text-decoration: none; color: var(--ink); font: 700 1.45rem/1.4 var(--serif); }
+  .seal { display: inline-grid; place-items: center; min-width: 2rem; height: 2rem; padding: 0 .2rem;
+    color: var(--paper); background: var(--seal); border-radius: .15rem; font: 700 .96rem/1 var(--serif); }
+  .languages { display: flex; flex-wrap: wrap; align-items: center; gap: .15rem .35rem; }
+  .languages button { font: 500 .83rem/1.3 var(--sans); border: 1px solid transparent; border-radius: .2rem;
+    padding: .35rem .52rem; min-height: 2.75rem; color: var(--muted); background: transparent; cursor: pointer; }
+  .languages button:hover { background: var(--surface); }
+  .languages button[aria-pressed="true"] { color: var(--seal); border-color: var(--seal); font-weight: 700; }
+  .hero { padding-block: clamp(2.5rem, 8vw, 5.75rem) clamp(1.9rem, 5vw, 3.75rem); border-bottom: 2px solid var(--ink); }
+  h1, h2, h3 { font-family: var(--serif); line-height: 1.18; text-wrap: balance; }
+  h1 { margin: 0; font-size: clamp(2.7rem, 7vw, 5.5rem); font-weight: 700; letter-spacing: -.035em; }
+  .intro { margin: 1.15rem 0 0; max-width: 42rem; font-size: clamp(1.05rem, 1.8vw, 1.25rem); color: var(--muted); }
+  .revision { display: inline-block; margin-top: 1.35rem; color: var(--muted); font-size: .875rem; }
+  .columns { display: grid; grid-template-columns: minmax(10rem, 1fr) minmax(0, 3fr); gap: clamp(2rem, 7vw, 6rem); }
+  .contents { padding-block: 2rem; align-self: start; }
+  .contents h2 { margin: 0 0 .4rem; color: var(--muted); font: 700 .92rem/1.4 var(--sans); }
+  .contents ol { margin: 0; padding: 0; list-style: none; }
+  .contents a { display: block; padding-block: .4rem; font-size: .95rem; }
+  .prose { max-width: 47rem; min-width: 0; overflow-wrap: anywhere; }
+  .prose section { padding-block: 1.85rem; border-bottom: 1px solid var(--rule); scroll-margin-top: 1rem; }
+  .prose section:last-child { border-bottom: 0; }
+  h2 { font-size: clamp(1.55rem, 3vw, 2.15rem); margin: 0 0 .75rem; }
+  p { margin: .85em 0 0; }
+  p:first-of-type { margin-top: 0; }
+  .contact { padding: clamp(1rem, 3vw, 1.5rem); background: var(--surface); border-inline-start: 3px solid var(--seal); }
+  .contact p + p { margin-top: .75em; }
+  .contact a { display: inline-block; min-height: 2.75rem; padding-block: .5rem; }
+  .placeholder { color: var(--muted); font-size: .875rem; }
+  .footer { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem;
+    flex-wrap: wrap; padding-block: 1.1rem 1.5rem; border-top: 1px solid var(--rule); color: var(--muted); font-size: .93rem; }
+  code { font-size: .91em; }
+  @media (max-width: 48rem) {
+    .columns { grid-template-columns: minmax(0, 1fr); gap: 0; }
+    .contents { padding-block: 1.25rem; border-bottom: 1px solid var(--rule); }
+    .contents ol { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+      column-gap: 1rem; }
+  }
+  </style>
+</head>
+<body>
+<header class="wrap masthead">
+  <div class="brand"><span class="seal" data-seal aria-hidden="true">S</span><span data-brand>Solpage</span></div>
+  <div class="languages" role="group" aria-label="语言" hidden>
+    <button type="button" lang="zh-Hans" data-lang="zh-Hans" aria-pressed="true">简体中文</button>
+    <button type="button" lang="zh-Hant" data-lang="zh-Hant" aria-pressed="false">繁體中文</button>
+    <button type="button" lang="en" data-lang="en" aria-pressed="false">English</button>
+  </div>
+</header>
+<main class="wrap">
+  <article data-article lang="zh-Hans" data-language-label="语言">
+    <header class="hero">
+      <h1>隐私说明</h1>
+      <p class="intro">了解 Solpage 在手机上保存什么，以及哪些操作会发起网络请求。</p>
+      <time class="revision" datetime="2026-11-29">更新日期 2026年11月29日</time>
+    </header>
+    <div class="columns">
+      <nav class="contents" aria-labelledby="zh-Hans-contents">
+        <h2 id="zh-Hans-contents">目录</h2>
+        <ol>
+          <li><a href="#zh-Hans-section-1">保存在手机上的内容</a></li>
+          <li><a href="#zh-Hans-section-2">可选的自定义云端 AI</a></li>
+          <li><a href="#zh-Hans-section-3">语音录音与本地转写</a></li>
+          <li><a href="#zh-Hans-section-4">仅本地模式、电脑访问与主动联网</a></li>
+          <li><a href="#zh-Hans-section-5">本地备份、删除与存储</a></li>
+          <li><a href="#zh-Hans-section-6">诊断与反馈</a></li>
+          <li><a href="#zh-Hans-section-7">系统权限与开源组件</a></li>
+          <li><a href="#zh-Hans-section-8">联系方式</a></li>
+        </ol>
+      </nav>
+      <div class="prose">
+        <section id="zh-Hans-section-1">
+          <h2>保存在手机上的内容</h2>
+          <p>Solpage 不要求注册账号，不提供账号云同步，也没有远程个人数据仓库。记录、手记、照片、视频、录音及本地语音转写结果都保存在这台 iPhone 的本地存储中。</p>
+          <p>应用不会自动扫描你的整个相册或聊天历史，只处理你主动拍摄、导入、分享或录制的材料。聊天截图和聊天导出文件在手机本地解析和保存；记录中的“最近删除”保留 30 天（期间可恢复，到期自动清理或手动永久删除），手记在确认删除后直接从本机移除。</p>
+        </section>
+        <section id="zh-Hans-section-2">
+          <h2>可选的自定义云端 AI</h2>
+          <p>Solpage 的自定义 AI 为可选功能。「我的 → 自定义 AI 模型」接受你填写的 OpenAI 兼容或 Anthropic 兼容 HTTPS 端点。应用不预填第三方服务。启用前须提供自己的 API Key、关闭「仅本地模式」，并针对每个端点来源明确同意发送文字。</p>
+          <p>获得同意后，仅当你主动发起整理（拟标题、生成摘要/主题、手记导语或语音记账文本结构化）或开启「自动整理新记录」时，才会通过 HTTPS 将本次需要处理的文字内容发送到你指定的模型接口。照片、视频、原始录音文件，以及微信/其他应用导入的聊天记录，默认均不会作为自动 AI 请求发出（仅当你在聊天导入页手动打开“本次允许上传文字”开关时，才会发送你确认后的文字）。</p>
+          <p>API Key 保存在本机系统钥匙串（Keychain）中，不进入导出备份，也不写入诊断信息。你选择的服务商如何处理及留存请求数据，适用该服务商自己的隐私政策和条款。</p>
+        </section>
+        <section id="zh-Hans-section-3">
+          <h2>语音录音与本地转写</h2>
+          <p>Solpage 仅使用 Apple 系统端侧语音识别（SpeechAnalyzer 或 SFSpeechRecognizer）识别简体中文、繁体中文和英语。若设备缺少当前语言所需的 Apple 系统资源，iOS 可能在首次使用时下载。</p>
+          <p>录音保留在设备上，转写时不上传。未完成转写或暂不转写的录音可在设备上重试。</p>
+        </section>
+        <section id="zh-Hans-section-4">
+          <h2>仅本地模式、电脑访问与主动联网</h2>
+          <p>开启「仅本地模式」后，暂停全部外部 AI 文字处理（包括标题、摘要、导语、记账结构化及聊天文字云端整理）；本地记录、本地语音转写和本地备份导入导出不受影响。</p>
+          <p>你在记录中粘贴链接并打开网页预览时，应用会请求对应页面的公开标题与摘要。你在「我的 → 电脑访问」主动开启局域网服务时，同一 Wi-Fi 下的电脑浏览器可通过临时访问码读写本机 Solpage（仅限应用在前台期间、仅允许首个接入会话；局域网内使用 HTTP，请在可信网络中使用）。</p>
+        </section>
+        <section id="zh-Hans-section-5">
+          <h2>本地备份、删除与存储</h2>
+          <p>在「我的 → 导出备份」中，默认导出未加密的 <code>.zip</code> 备份包（包含记录、手记与所选媒体，不含 AI API Key），任何拿到文件的人都可以打开或导入；你也可以选择「口令加密备份」生成 <code>.rijibkp</code> 文件。Solpage 在本机使用 CryptoKit AES-GCM 加密。口令只在本机用于加解密，且不会保存。忘记口令后无法恢复。导入同样兼容 <code>.zip</code>、<code>.rijibkp</code> 与旧版 <code>.rijibak</code> 文件。</p>
+          <p>请把备份文件存放在只有你能访问的位置（如个人电脑或加密存储）。删除记录时，为保护仍被手记或草稿引用的媒体，部分媒体文件可能不会立刻物理擦除；历史备份文件也不会因应用内删除而自动改写。卸载应用或清除本地数据会导致未备份的内容丢失。</p>
+        </section>
+        <section id="zh-Hans-section-6">
+          <h2>诊断与反馈</h2>
+          <p>应用内不含任何第三方统计分析、广告归因或自动崩溃上报 SDK。</p>
+          <p>「我的 → 复制诊断信息」只在本地汇总统计文本，不会自动发送，只有你主动复制并发送给他人时对方才会看到。诊断内容仅包括应用与 iOS 系统版本、语音识别与仅本地模式状态、记录/最近删除/手记数量及近 7 天统计、待转写与失败计数、各类媒体与数据库占用字节数、是否有备份记录及媒体清理统计；不包含任何记录 ID、标题、正文、照片、录音、文件名、文件路径或 API Key。</p>
+        </section>
+        <section id="zh-Hans-section-7">
+          <h2>系统权限与开源组件</h2>
+          <p>麦克风与语音识别权限仅用于你主动录音与本地转写；相机与相册权限（读取或仅添加）仅用于你主动拍照、选图或将分享长图保存至系统相册；定位权限（使用期间）仅用于你主动为记录添加当前位置（拒绝后仍可手动输入地点）；本地网络权限仅用于你主动开启「电脑访问」时的局域网连接。</p>
+          <p>在地点选择器中点击定位并取得当前位置，或拖动地图上的图钉选点时，所选坐标会发送给 Apple 的在线地理编码（CLGeocoder）与 MapKit 地图服务，用于显示地图和查询地点名称。查询在地图选点时发起，即使之后取消、不保存也会发生。Solpage 开发者不会接收或存储这些坐标，保存的地点留在你的手机上。你也可以直接输入地名，无须授予定位权限或使用图钉查询。</p>
+          <p>应用使用的字体、数据库及压缩库许可见「我的 → 关于 → 开源许可」。如需反馈问题，可在「我的」页面查看当前安装包提供的联系方式（未配置时不显示）。反馈前建议先导出本地备份，并自行核对准备附带的信息。</p>
+        </section>
+        <section id="zh-Hans-section-8">
+          <h2>联系方式</h2>
+          <div class="contact">
+            <a data-support-email hidden></a>
+            <p><a data-support-portal href="https://github.com/Mxturl/solpage/issues" rel="noopener noreferrer">通过 GitHub Issues 提交问题与反馈</a></p>
+          </div>
+        </section>
+      </div>
+    </div>
+    <footer class="footer">
+      <span data-brand>Solpage</span>
+      <a data-peer href="support.html">帮助与支持</a>
+    </footer>
+  </article>
+  <article data-article lang="zh-Hant" data-language-label="語言" hidden>
+    <header class="hero">
+      <h1>隱私權政策</h1>
+      <p class="intro">瞭解 Solpage 在手機上儲存哪些資料，以及何時會發出網路請求。</p>
+      <time class="revision" datetime="2026-11-29">更新日期 2026 年 11 月 29 日</time>
+    </header>
+    <div class="columns">
+      <nav class="contents" aria-labelledby="zh-Hant-contents">
+        <h2 id="zh-Hant-contents">目錄</h2>
+        <ol>
+          <li><a href="#zh-Hant-section-1">儲存在手機上的內容</a></li>
+          <li><a href="#zh-Hant-section-2">選用的自訂雲端 AI</a></li>
+          <li><a href="#zh-Hant-section-3">錄音與裝置端語音轉錄</a></li>
+          <li><a href="#zh-Hant-section-4">僅限本機模式、電腦存取與主動連線</a></li>
+          <li><a href="#zh-Hant-section-5">本機備份、刪除與儲存</a></li>
+          <li><a href="#zh-Hant-section-6">診斷與意見回饋</a></li>
+          <li><a href="#zh-Hant-section-7">系統權限與開放原始碼元件</a></li>
+          <li><a href="#zh-Hant-section-8">聯絡方式</a></li>
+        </ol>
+      </nav>
+      <div class="prose">
+        <section id="zh-Hant-section-1">
+          <h2>儲存在手機上的內容</h2>
+          <p>Solpage 無須註冊帳號，沒有帳號雲端同步或遠端個人資料庫。記錄、手記、照片、影片、錄音和裝置端語音轉錄都儲存在這部 iPhone 上。</p>
+          <p>Solpage 只處理你主動拍攝、匯入、分享或錄製的內容，不會掃描整個相簿或聊天紀錄。聊天截圖和匯出的聊天檔案會在手機上解析和儲存。記錄刪除後會在「最近刪除」保留 30 天，期間可復原或永久刪除，到期自動清理。確認刪除手記後，手記會立即從裝置移除。</p>
+        </section>
+        <section id="zh-Hant-section-2">
+          <h2>選用的自訂雲端 AI</h2>
+          <p>Solpage 的自訂 AI 是選用功能。「我的 → 自訂 AI 模型」接受你填寫的 OpenAI 相容或 Anthropic 相容 HTTPS 端點。App 不預填第三方服務。使用前須提供自己的 API 金鑰、關閉「僅限本機模式」，並針對每個端點來源明確同意傳送文字。</p>
+          <p>同意後，只有在你主動要求產生標題、摘要、主題、手記引言或結構化記帳內容，或開啟自動整理新記錄時，才會透過 HTTPS 將該次所需的文字傳給你指定的端點。自動 AI 請求不會傳送照片、影片、原始錄音或從其他 App 匯入的聊天紀錄。若要傳送匯入的聊天文字，須在該次匯入頁面主動開啟允許上傳文字的選項並確認內容。</p>
+          <p>API 金鑰儲存在裝置的鑰匙圈（Keychain），不會納入備份或診斷資訊。你選擇的服務供應商會依自己的隱私權政策與條款處理及保留請求資料。</p>
+        </section>
+        <section id="zh-Hant-section-3">
+          <h2>錄音與裝置端語音轉錄</h2>
+          <p>Solpage 僅使用 Apple 系統的裝置端語音辨識（SpeechAnalyzer 或 SFSpeechRecognizer），支援簡體中文、繁體中文和英語。若裝置缺少目前語言所需的 Apple 系統資源，iOS 可能會在首次使用時下載。</p>
+          <p>錄音保留在裝置上，轉錄時不會上傳。尚未轉錄的錄音可以在裝置上重試。</p>
+        </section>
+        <section id="zh-Hant-section-4">
+          <h2>僅限本機模式、電腦存取與主動連線</h2>
+          <p>開啟「僅限本機模式」後，所有外部 AI 文字處理均暫停，包括標題、摘要、手記引言、記帳和聊天整理。本機記錄、語音轉錄及備份匯入與匯出仍可使用。</p>
+          <p>在記錄貼上連結並開啟預覽時，App 會向該網頁請求公開標題與摘要。在「我的 → 電腦存取」主動開啟服務後，同一 Wi-Fi 下的瀏覽器可使用臨時存取碼讀寫裝置上的 Solpage 資料。服務僅在 App 保持前景時開放第一個連線工作階段。區域網路連線使用 HTTP，請在可信任的網路上使用。</p>
+        </section>
+        <section id="zh-Hant-section-5">
+          <h2>本機備份、刪除與儲存</h2>
+          <p>「我的 → 匯出備份」預設產生未加密 <code>.zip</code> 檔案，內含記錄、手記和所選媒體，取得檔案的人都可以開啟或匯入。備份不會包含 AI API 金鑰。也可選擇使用密碼建立加密 <code>.rijibkp</code> 檔案。Solpage 在本機使用 CryptoKit AES-GCM 加密。密碼僅在本機用於加密與解密，且不會儲存。忘記密碼後無法復原。Solpage 支援匯入 <code>.zip</code>、<code>.rijibkp</code> 及舊版 <code>.rijibak</code> 檔案。</p>
+          <p>請將備份存放在只有你能存取的位置，例如個人電腦或加密儲存空間。刪除記錄時，仍被手記或草稿參照的媒體檔案可能會保留。App 內刪除內容不會自動改寫既有備份。解除安裝或清除本機資料會移除尚未備份的內容。</p>
+        </section>
+        <section id="zh-Hant-section-6">
+          <h2>診斷與意見回饋</h2>
+          <p>Solpage 沒有第三方分析、廣告歸因或自動當機回報 SDK。「我的 → 複製診斷資訊」只在本機產生統計文字，只有你主動傳送時，收件者才看得到。診斷資訊包括 App 和 iOS 版本、語音辨識與僅限本機模式狀態、記錄與手記數量、最近刪除和近 7 天統計、待轉錄和失敗數、媒體與資料庫所佔位元組數、是否有備份紀錄和媒體清理統計。診斷資訊不含記錄 ID、標題、正文、照片、錄音、檔名、路徑或 API 金鑰。</p>
+        </section>
+        <section id="zh-Hant-section-7">
+          <h2>系統權限與開放原始碼元件</h2>
+          <p>麥克風和語音辨識權限用於你主動錄音和在裝置上轉錄。相機與相簿權限用於你主動拍攝、選取媒體或儲存分享長圖。定位權限用於你主動加入目前位置，拒絕後仍可手動輸入。區域網路權限僅用於你主動開啟的「電腦存取」。</p>
+          <p>在地點選擇器中點選定位並取得目前位置，或拖曳地圖上的圖釘選點時，所選座標會傳送至 Apple 的線上地理編碼（CLGeocoder）與 MapKit 地圖服務，用來顯示地圖及查詢地點名稱。查詢會在地圖選點時發出，即使之後取消而未儲存也會發生。Solpage 開發者不會接收或儲存這些座標，已儲存的地點會留在你的手機上。你也可以直接輸入地點名稱，無須授予定位權限或使用圖釘查詢。</p>
+          <p>請在「我的 → 關於 → 開放原始碼授權」查閱字型、資料庫和壓縮函式庫的授權。如安裝版本已設定支援聯絡方式，資訊會顯示在「我的」。回報問題前，請先匯出本機備份並檢查準備附上的內容。</p>
+        </section>
+        <section id="zh-Hant-section-8">
+          <h2>聯絡方式</h2>
+          <div class="contact">
+            <a data-support-email hidden></a>
+            <p><a data-support-portal href="https://github.com/Mxturl/solpage/issues" rel="noopener noreferrer">透過 GitHub Issues 回報問題與意見</a></p>
+          </div>
+        </section>
+      </div>
+    </div>
+    <footer class="footer">
+      <span data-brand>Solpage</span>
+      <a data-peer href="support.html">說明與支援</a>
+    </footer>
+  </article>
+  <article data-article lang="en" data-language-label="Language" hidden>
+    <header class="hero">
+      <h1>Privacy Policy</h1>
+      <p class="intro">What Solpage stores on your phone and when it makes a network request.</p>
+      <time class="revision" datetime="2026-11-29">Last updated November 29, 2026</time>
+    </header>
+    <div class="columns">
+      <nav class="contents" aria-labelledby="en-contents">
+        <h2 id="en-contents">On this page</h2>
+        <ol>
+          <li><a href="#en-section-1">What stays on your phone</a></li>
+          <li><a href="#en-section-2">Optional custom cloud AI</a></li>
+          <li><a href="#en-section-3">Recordings and on-device transcription</a></li>
+          <li><a href="#en-section-4">Local-only mode, computer access, and connections you initiate</a></li>
+          <li><a href="#en-section-5">Local backups, deletion, and storage</a></li>
+          <li><a href="#en-section-6">Diagnostics and feedback</a></li>
+          <li><a href="#en-section-7">Permissions and open-source components</a></li>
+          <li><a href="#en-section-8">Contact</a></li>
+        </ol>
+      </nav>
+      <div class="prose">
+        <section id="en-section-1">
+          <h2>What stays on your phone</h2>
+          <p>Solpage requires no account and provides no account-based cloud sync or remote personal-data store. Records, journals, photos, videos, audio recordings, and on-device transcripts are stored locally on your iPhone.</p>
+          <p>Solpage only processes material you choose to capture, import, share, or record. It does not scan your entire photo library or chat history. Chat screenshots and exports are processed and saved on your phone. Deleted records stay in Recently Deleted for 30 days, where you can restore or permanently delete them. They are cleaned up automatically when that period ends. Confirming deletion of a journal removes it from the device immediately.</p>
+        </section>
+        <section id="en-section-2">
+          <h2>Optional custom cloud AI</h2>
+          <p>Custom AI is optional in Solpage. Under Profile → Custom AI model, you can enter your own OpenAI-compatible or Anthropic-compatible HTTPS endpoint. Solpage leaves the provider blank. To enable AI, provide your own API key, turn off Local-only mode, and explicitly consent to sending text to each endpoint origin.</p>
+          <p>After you grant permission, Solpage sends only the text needed for the requested operation via HTTPS to your chosen endpoint. This happens when you request tasks such as titles, summaries, topics, journal introductions, or structured expense entries, or when you enable automatic organization of new records. Automatic AI requests do not include photos, videos, original recordings, or chats imported from other apps. To send imported chat text, enable the per-import text upload option and confirm the text in the chat import screen.</p>
+          <p>Your API key is kept in your device’s Keychain and excluded from backups and diagnostics. The privacy policy and terms of your chosen provider govern how that provider processes and retains requests.</p>
+        </section>
+        <section id="en-section-3">
+          <h2>Recordings and on-device transcription</h2>
+          <p>Solpage uses only Apple’s system on-device speech recognition (SpeechAnalyzer or SFSpeechRecognizer) for Simplified Chinese, Traditional Chinese, and English. If a language requires missing Apple speech resources, iOS may download them on first use.</p>
+          <p>Recordings stay on your device. Solpage never uploads audio for transcription. You can retry pending or untranscribed recordings locally.</p>
+        </section>
+        <section id="en-section-4">
+          <h2>Local-only mode, computer access, and connections you initiate</h2>
+          <p>Local-only mode pauses all external AI text processing, including titles, summaries, journal introductions, expense parsing, and chat organization. You can still record, transcribe, export, and import backups locally.</p>
+          <p>If you paste a link into a record and open its preview, Solpage requests the page’s public title and summary. When you explicitly enable Profile → Computer access, a browser on the same Wi-Fi network can read and edit local Solpage data using a temporary access code. Access is limited to the first connected session and works only while Solpage is in the foreground. The connection uses HTTP on your local network. Use a trusted network.</p>
+        </section>
+        <section id="en-section-5">
+          <h2>Local backups, deletion, and storage</h2>
+          <p>Under Profile → Export backup, the default unencrypted <code>.zip</code> file includes your records, journals, and selected media. It excludes your AI API key. Anyone with the file can open or import it. You can choose a password-encrypted <code>.rijibkp</code> file. Solpage encrypts these backups with CryptoKit AES-GCM on your device. The password is used only on your device and is never stored. You cannot restore that file without the password. Solpage can import <code>.zip</code>, <code>.rijibkp</code>, and older <code>.rijibak</code> files.</p>
+          <p>Keep backups somewhere only you can access, such as your computer or encrypted storage. After a record is deleted, a media file may remain if a journal or draft still refers to it. Existing backups are not rewritten when you delete content in the app. Uninstalling Solpage or clearing its local data removes any content you have not backed up.</p>
+        </section>
+        <section id="en-section-6">
+          <h2>Diagnostics and feedback</h2>
+          <p>Solpage contains no third-party analytics, ad attribution, or automatic crash-reporting SDKs. Profile → Copy diagnostics creates a local text summary that others can see only if you send it. It includes the app and iOS versions, speech recognition and Local-only mode status, record and journal counts, Recently Deleted and seven-day counts, pending and failed transcriptions, media and database storage totals, whether a backup has been recorded, and media-cleanup counts. It excludes record IDs, titles, body text, photos, recordings, filenames, paths, and API keys.</p>
+        </section>
+        <section id="en-section-7">
+          <h2>Permissions and open-source components</h2>
+          <p>Microphone and speech recognition permissions are used when you record or transcribe on your device. Camera and photo library permissions are used when you capture or select media or save a share image to your library. Location is used when you choose to add your current location. You can enter a location manually if you decline. Local network permission is used for the computer access service you explicitly enable.</p>
+          <p>When you tap Locate and get your current location, or drag the map pin in the location picker, the selected coordinates are sent to Apple’s online geocoding (CLGeocoder) and MapKit map services to display the map and look up a place name. The lookup happens as you select the location, even if you later cancel without saving. Solpage’s developer does not receive or store those coordinates. Saved locations stay on your phone. You can type a place name manually without granting location permission or using the map pin lookup.</p>
+          <p>See Profile → About → Open-source licenses for information on fonts, databases, and compression libraries. If a support contact is configured in your build, it appears in Profile. Export a local backup before troubleshooting, and review anything you choose to share.</p>
+        </section>
+        <section id="en-section-8">
+          <h2>Contact</h2>
+          <div class="contact">
+            <a data-support-email hidden></a>
+            <p><a data-support-portal href="https://github.com/Mxturl/solpage/issues" rel="noopener noreferrer">Open an issue on GitHub Issues</a></p>
+          </div>
+        </section>
+      </div>
+    </div>
+    <footer class="footer">
+      <span data-brand>Solpage</span>
+      <a data-peer href="support.html">Help &amp; Support</a>
+    </footer>
+  </article>
+</main>
+<script>
+  const BRAND_NAME = {
+    "zh-Hans": "Solpage",
+    "zh-Hant": "Solpage",
+    "en": "Solpage"
+  };
+  // Set SUPPORT_EMAIL to an email alias if you want a direct mailto link alongside GitHub Issues.
+  const SUPPORT_EMAIL = "";
+  const SUPPORT_PORTAL = "https://github.com/Mxturl/solpage/issues";
+  const DOMAIN = "mxturl.github.io/solpage";
+
+  const picker = document.querySelector(".languages");
+  const buttons = [...picker.querySelectorAll("button")];
+  const articles = [...document.querySelectorAll("[data-article]")];
+  const hasEmail = SUPPORT_EMAIL.includes("@");
+
+  function applyLanguage(requested) {
+    const language = Object.hasOwn(BRAND_NAME, requested) ? requested : "zh-Hans";
+    const active = articles.find(article => article.lang === language);
+    document.documentElement.lang = language;
+    document.title = active.querySelector("h1").textContent + " · " + BRAND_NAME[language];
+    picker.setAttribute("aria-label", active.dataset.languageLabel);
+
+    document.querySelectorAll("[data-brand]").forEach(node => {
+      node.textContent = BRAND_NAME[language];
+    });
+    document.querySelectorAll("[data-seal]").forEach(node => {
+      node.textContent = [...BRAND_NAME[language]][0];
+    });
+    buttons.forEach(button => button.setAttribute("aria-pressed", button.dataset.lang === language));
+    articles.forEach(article => { article.hidden = article !== active; });
+
+    active.querySelectorAll("[data-peer]").forEach(link => {
+      const target = new URL(link.getAttribute("href"), location.href);
+      target.searchParams.set("lang", language);
+      link.href = target.href;
+    });
+    active.querySelectorAll("[data-support-email]").forEach(link => {
+      link.textContent = SUPPORT_EMAIL;
+      link.href = hasEmail ? "mailto:" + SUPPORT_EMAIL : "";
+      link.hidden = !hasEmail;
+    });
+    active.querySelectorAll("[data-support-portal]").forEach(link => {
+      link.href = SUPPORT_PORTAL;
+      link.hidden = false;
+    });
+  }
+
+  function languageInURL() {
+    return new URL(location.href).searchParams.get("lang");
+  }
+
+  picker.hidden = false;
+  picker.addEventListener("click", event => {
+    const button = event.target.closest("button[data-lang]");
+    if (!button) return;
+    const url = new URL(location.href);
+    url.searchParams.set("lang", button.dataset.lang);
+    url.hash = "";
+    // Some browsers restrict history writes when the file is opened directly from disk.
+    try { history.replaceState(null, "", url); } catch { /* The visible language still changes. */ }
+    applyLanguage(button.dataset.lang);
+  });
+  addEventListener("popstate", () => applyLanguage(languageInURL()));
+  applyLanguage(languageInURL());
+</script>
+</body>
+</html>
