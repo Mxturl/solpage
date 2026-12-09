@@ -1,132 +1,1011 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh-Hans">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Solpage · Help, Support &amp; Privacy</title>
-  <style>
-  :root {
-    color-scheme: light;
-    --paper: #FAF7F0;
-    --ink: #1C1B18;
-    --muted: #5E564B;
-    --seal: #B8430A;
-    --rule: #D9CDBB;
-    --surface: #F3EBDE;
-    --sans: "Noto Sans CJK SC", "PingFang SC", system-ui, sans-serif;
-    --serif: "Noto Serif CJK SC", "Songti SC", "Georgia", serif;
-  }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    background: var(--paper);
-    color: var(--ink);
-    font: 1rem/1.75 var(--sans);
-  }
-  .wrap {
-    width: min(52rem, calc(100% - 2.5rem));
-    margin-inline: auto;
-    padding-block: clamp(2.5rem, 8vw, 5rem);
-  }
-  .brand {
-    display: inline-flex;
-    align-items: center;
-    gap: .7rem;
-    font: 700 1.45rem/1.3 var(--serif);
-    margin-bottom: 1.75rem;
-  }
-  .seal {
-    display: inline-grid;
-    place-items: center;
-    width: 2rem;
-    height: 2rem;
-    border-radius: .18rem;
-    background: var(--seal);
-    color: var(--paper);
-    font: 700 .96rem/1 var(--serif);
-  }
-  h1 {
-    font: 700 clamp(2rem, 5vw, 3.1rem)/1.18 var(--serif);
-    margin: 0 0 .75rem;
-    letter-spacing: -.02em;
-  }
-  .lead {
-    color: var(--muted);
-    margin: 0 0 2rem;
-    max-width: 40rem;
-  }
-  .grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
-    gap: 1rem;
-  }
-  .card {
-    background: var(--surface);
-    border: 1px solid var(--rule);
-    border-radius: .35rem;
-    padding: 1.25rem;
-  }
-  .card h2 {
-    margin: 0 0 .6rem;
-    font: 700 1.15rem/1.35 var(--serif);
-  }
-  .links {
-    display: flex;
-    flex-direction: column;
-    gap: .45rem;
-  }
-  a {
-    color: var(--seal);
-    text-underline-offset: .22em;
-  }
-  footer {
-    margin-top: 2.5rem;
-    padding-top: 1rem;
-    border-top: 1px solid var(--rule);
-    color: var(--muted);
-    font-size: .9rem;
-    display: flex;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: .75rem;
-  }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>Solpage 日迹 · 把每一天，按太阳的刻度记下来</title>
+<meta name="description" content="Solpage（日迹）是本地优先的 iPhone 生活时间线。文字、语音、照片与位置落在 24 小时日迹上，日出日落按 NOAA 算法本机计算，无需账号。">
+<meta property="og:title" content="Solpage 日迹 · Log your day by the sun">
+<meta property="og:description" content="本地优先的 iPhone 生活时间线。文字、语音、照片、位置，落在当天的 24 小时日迹上。">
+<meta property="og:type" content="website">
+<style>
+/* ============================================================
+   Solpage — Swiss Chronology / Natural Light Official Website
+   Zero external fonts, zero cookies, zero analytics.
+   ============================================================ */
+:root{
+  --dawn:#EFEEF2; --dawn-ink:#1E2430; --dawn-ink2:#4F5866; --dawn-rule:#D6D5DC;
+  --noon:#FAFAF7; --noon-ink:#141414; --noon-ink2:#565656; --noon-rule:#D9D7D0;
+  --dusk:#F3E9DC; --dusk-ink:#2A1E14; --dusk-ink2:#6A5443; --dusk-rule:#DCCDB9;
+  --night:#15171C; --night-ink:#E9E6DF; --night-ink2:#A7A39A; --night-rule:#34373F;
+  --ember:#C2410C; --ember-night:#F08A4B;
+  --env-paper:#EFEEF2; --env-ink:#1E2430; --env-ink2:#4F5866; --env-rule:#D6D5DC;
+  --env-ember:#C2410C;
+  --sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Hiragino Sans GB","Noto Sans CJK SC","Microsoft YaHei",sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --rail-w:72px;
+  --head-h:64px;
+  --noise:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.86' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
+}
+html:lang(en){
+  --sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Helvetica,Arial,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:80px;-webkit-text-size-adjust:100%;overflow-x:clip}
+body{margin:0;background:var(--env-paper);color:var(--env-ink);font-family:var(--sans);font-size:18px;line-height:1.65;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:clip;transition:background-color .4s ease,color .4s ease}
+body::before{content:"";position:fixed;inset:0;z-index:95;pointer-events:none;background-image:var(--noise);background-size:160px 160px;opacity:.03;mix-blend-mode:multiply}
+#env{position:fixed;inset:0;z-index:-1;background:var(--env-paper);transition:background-color .4s ease}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+::selection{background:var(--ember);color:#fff}
+:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.skip{position:fixed;left:16px;top:-64px;z-index:120;background:#15171C;color:#fff;padding:10px 16px;font-size:13px;text-decoration:none;transition:top .2s}
+.skip:focus{top:12px}
+
+/* ---------- header ---------- */
+.bhead{position:fixed;top:0;left:0;right:0;min-height:calc(var(--head-h) + env(safe-area-inset-top, 0px));z-index:80;display:flex;align-items:center;padding:env(safe-area-inset-top, 0px) calc(24px + env(safe-area-inset-right, 0px)) 0 calc(20px + env(safe-area-inset-left, 0px));background:var(--env-paper);color:var(--env-ink);border-bottom:1px solid var(--env-rule);transition:background-color .4s ease,color .4s ease,border-color .4s ease}
+.bbrand{display:flex;align-items:center;gap:10px;text-decoration:none;flex:0 0 auto}
+.bbrand .bm{position:relative;width:22px;height:22px;border:1px solid currentColor;border-radius:50%;flex:0 0 auto}
+.bbrand .bm::before{content:"";position:absolute;left:50%;top:-1px;bottom:-1px;width:1px;background:currentColor;opacity:.5}
+.bbrand .bm::after{content:"";position:absolute;left:50%;top:50%;width:5px;height:5px;margin:-2.5px 0 0 -2.5px;border-radius:50%;background:var(--env-ember)}
+.bbrand b{font-size:15px;font-weight:600;letter-spacing:.01em}
+.bbrand .bsub{font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:var(--env-ink2);margin-left:2px}
+.bnav{display:flex;align-items:center;gap:24px;margin-left:36px}
+.bnav a{font-size:13px;letter-spacing:.02em;color:var(--env-ink2);text-decoration:none;position:relative;padding:6px 0}
+.bnav a::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .2s}
+.bnav a:hover{color:var(--env-ink)}
+.bnav a:hover::after{transform:scaleX(1)}
+.bhead-tools{display:flex;align-items:center;gap:16px;margin-left:auto;flex:0 0 auto}
+.mhead-links{display:none;align-items:center;gap:12px;font-size:12px;color:var(--env-ink2)}
+.mhead-links a{text-decoration:none;padding:6px 2px}
+.mhead-links a:hover{color:var(--env-ink)}
+.lang{display:flex;align-items:center;gap:5px;font-family:var(--mono);font-size:12px;color:var(--env-ink2)}
+.lang button{padding:6px 3px;min-width:24px;min-height:32px;color:var(--env-ink2);transition:color .2s}
+.lang button:hover{color:var(--env-ink)}
+.lang button[aria-pressed="true"]{color:var(--env-ink);font-weight:600;box-shadow:inset 0 -1.5px 0 currentColor}
+.head-pill{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--env-ink2);border:1px solid var(--env-rule);border-radius:999px;padding:6px 12px;text-decoration:none;white-space:nowrap;transition:border-color .2s,color .2s}
+.head-pill:hover{border-color:var(--env-ink);color:var(--env-ink)}
+
+/* ---------- mobile 3px daylight progress bar (< 768px only) ---------- */
+.mobile-sunbar{display:none;position:fixed;left:0;right:0;top:calc(var(--head-h) + env(safe-area-inset-top, 0px));height:3px;z-index:79;background:color-mix(in srgb,var(--env-rule) 65%,transparent);pointer-events:none}
+.mobile-sunbar-fill{height:100%;width:12%;background:var(--env-ember);transition:background-color .35s ease;will-change:width}
+
+/* ---------- desktop vertical 24h rail (>= 768px) ---------- */
+.rail{position:fixed;left:0;top:calc(var(--head-h) + env(safe-area-inset-top, 0px));bottom:0;width:var(--rail-w);z-index:70;background:var(--env-paper);border-right:1px solid var(--env-rule);color:var(--env-ink);transition:background-color .4s ease,color .4s ease,border-color .4s ease;overflow:hidden}
+.rail-ticks i{position:absolute;left:46px;width:8px;height:1px;background:var(--env-rule);transition:background-color .4s}
+.rail-ticks i.major{left:40px;width:14px;background:var(--env-ink2)}
+.rail-labels span{position:absolute;left:10px;font-family:var(--mono);font-size:9px;color:var(--env-ink2);letter-spacing:.04em}
+.rail-anchors a{position:absolute;left:0;right:0;height:24px;transform:translateY(-50%);display:flex;align-items:center;gap:7px;padding-left:8px;text-decoration:none;font-family:var(--mono);font-size:10px;color:var(--env-ink2);letter-spacing:.02em;font-variant-numeric:tabular-nums}
+.rail-anchors a::before{content:"";width:4px;height:4px;border-radius:50%;border:1px solid currentColor;flex:0 0 auto}
+.rail-anchors a:hover{color:var(--env-ink)}
+.rail-anchors a[aria-current="true"]{color:var(--env-ink);font-weight:700}
+.rail-anchors a[aria-current="true"]::before{background:var(--ember);border-color:var(--ember);box-shadow:0 0 0 3px color-mix(in srgb,var(--ember) 18%,transparent)}
+.rail[data-seg="night"] .rail-anchors a[aria-current="true"]::before{background:var(--ember-night);border-color:var(--ember-night);box-shadow:0 0 0 3px rgba(240,138,75,.2)}
+.rail-now{position:absolute;left:0;right:0;height:1px;background:var(--ember);transition:top .4s cubic-bezier(.2,.7,.2,1),background-color .4s;pointer-events:none}
+.rail-now::before{content:"";position:absolute;left:8px;top:-3px;width:7px;height:7px;border-radius:50%;background:var(--ember);transition:background-color .4s}
+.rail[data-seg="night"] .rail-now,.rail[data-seg="night"] .rail-now::before{background:var(--ember-night)}
+
+/* ---------- layout ---------- */
+main{margin-left:var(--rail-w)}
+.bwrap{max-width:1224px;margin:0 auto;padding:0 48px;min-width:0}
+.bsec{position:relative;padding:clamp(92px,9.5vw,144px) 0;color:var(--seg-ink);min-width:0}
+.bsec[data-seg="dawn"]{--seg-paper:#EFEEF2;--seg-ink:#1E2430;--seg-ink2:#4F5866;--seg-rule:#D6D5DC;--seg-ember:#C2410C;--seg-dot:#C2410C;--seg-shadow:0 28px 60px -30px rgba(24,30,42,.28)}
+.bsec[data-seg="noon"]{--seg-paper:#FAFAF7;--seg-ink:#141414;--seg-ink2:#565656;--seg-rule:#D9D7D0;--seg-ember:#C2410C;--seg-dot:#C2410C;--seg-shadow:0 28px 60px -30px rgba(20,20,20,.24)}
+.bsec[data-seg="dusk"]{--seg-paper:#F3E9DC;--seg-ink:#2A1E14;--seg-ink2:#6A5443;--seg-rule:#DCCDB9;--seg-ember:#C2410C;--seg-dot:#C2410C;--seg-shadow:0 28px 60px -30px rgba(42,30,20,.26)}
+.bsec[data-seg="night"]{--seg-paper:#15171C;--seg-ink:#E9E6DF;--seg-ink2:#A7A39A;--seg-rule:#34373F;--seg-ember:#F08A4B;--seg-dot:#F08A4B;--seg-shadow:0 28px 60px -30px rgba(0,0,0,.55);color-scheme:dark}
+.bsec#h09,.bsec#h15{border-top:1px solid var(--seg-rule)}
+.bgrid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;align-items:start;min-width:0}
+.hourcol{grid-column:1/3;min-width:0}
+.maincol{grid-column:3/9;min-width:0}
+.sidecol{grid-column:9/13;min-width:0}
+.bspan{grid-column:3/13;min-width:0}
+.horizon{height:140px;position:relative}
+.horizon.is-night{height:240px}
+
+/* ---------- typography ---------- */
+.eyebrow{display:flex;align-items:center;gap:10px;margin:0 0 22px;font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--seg-ink2)}
+.eyebrow::before{content:"";width:18px;height:1px;background:var(--seg-ember);flex:0 0 auto}
+.hourblock{font-family:var(--mono);font-weight:200;line-height:.88;letter-spacing:-.05em;color:var(--seg-ink);position:sticky;top:88px}
+.hb-h{display:block;font-size:clamp(64px,7.8vw,124px);font-variant-numeric:tabular-nums}
+.hb-m{display:block;font-size:clamp(28px,3.2vw,52px);color:var(--seg-ink2);margin-top:4px;font-variant-numeric:tabular-nums}
+.hb-label{display:block;margin-top:16px;font-family:var(--mono);font-size:10px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--seg-ink2);line-height:1.55}
+.hb-label .hb-sub{display:block}
+h1,h2,h3{margin:0;font-weight:600;letter-spacing:-.025em;line-height:1.18}
+h2{font-size:clamp(28px,3.2vw,40px);margin-bottom:18px}
+.lede{max-width:36em;margin:0;font-size:18px;line-height:1.72;color:var(--seg-ink2)}
+.small{font-size:14px;line-height:1.68;color:var(--seg-ink2)}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+
+/* ---------- real screenshot frame ---------- */
+.shot-frame{position:relative;width:100%;aspect-ratio:780 / 1696;border-radius:30px;overflow:hidden;border:1px solid var(--seg-rule);background:var(--seg-paper);box-shadow:var(--seg-shadow);transition:border-color .35s ease,box-shadow .35s ease}
+.shot-frame img{width:100%;height:100%;object-fit:cover;display:block}
+.shot-cap{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:12px;font-family:var(--mono);font-size:10px;letter-spacing:.04em;color:var(--seg-ink2);border-top:1px solid var(--seg-rule);padding-top:8px;font-variant-numeric:tabular-nums}
+
+/* ---------- S1 hero ---------- */
+.hero-b{padding-top:clamp(108px,11vw,156px);padding-bottom:clamp(76px,8vw,116px)}
+.hero-copy{grid-column:3/8;padding-top:2px;min-width:0}
+.hero-copy h1{font-size:clamp(34px,4.2vw,54px);line-height:1.16;letter-spacing:-.03em;margin-bottom:20px;max-width:11.5em}
+.hero-sub{max-width:33em;margin:0 0 28px;font-size:18px;line-height:1.72;color:var(--seg-ink2)}
+.sample{display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px;margin:0;padding-top:14px;border-top:1px solid var(--seg-rule);font-family:var(--mono);font-size:11px;letter-spacing:.02em;color:var(--seg-ink2);line-height:1.6;font-variant-numeric:tabular-nums}
+.sample b{font-weight:600;color:var(--seg-ink)}
+.hero-cta{display:flex;align-items:center;gap:16px 20px;flex-wrap:wrap;margin-top:26px}
+.btn-line{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 20px;border:1px solid var(--seg-ink);border-radius:999px;font-size:13px;font-weight:500;letter-spacing:.02em;text-decoration:none;color:var(--seg-ink);transition:background-color .2s,color .2s}
+.btn-line:hover{background:var(--seg-ink);color:var(--seg-paper)}
+.btn-line svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.soonline{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--seg-ink2)}
+.hero-shot{grid-column:8/13;justify-self:end;width:100%;max-width:344px;margin-top:4px;min-width:0}
+.hero-note{grid-column:1/3;align-self:end;margin:52px 0 0;font-family:var(--mono);font-size:10px;color:var(--seg-ink2);line-height:1.65}
+
+/* ---------- S2 capture ---------- */
+.modes{grid-column:3/13;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:44px}
+.mode{border-top:1px solid var(--seg-rule);padding-top:14px;min-width:0}
+.mode .n{font-family:var(--mono);font-size:10.5px;color:var(--seg-ink2)}
+.mode h3{font-size:21px;line-height:1.3;margin:10px 0 8px;font-weight:600}
+.mode p{margin:0;font-size:14px;line-height:1.65;color:var(--seg-ink2)}
+.capture-visual{grid-column:3/13;display:grid;grid-template-columns:320px minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:center;margin-top:clamp(44px,6vw,68px);min-width:0}
+.capture-quote{font-size:clamp(24px,2.7vw,34px);line-height:1.35;letter-spacing:-.02em;font-weight:500;max-width:16em;margin:0 0 18px}
+.capture-foot{display:flex;align-items:center;gap:12px;margin-top:18px;font-family:var(--mono);font-size:10.5px;letter-spacing:.04em;color:var(--seg-ink2)}
+.capture-foot i{display:block;width:20px;height:1px;background:var(--seg-rule);flex:0 0 auto}
+
+/* ---------- S3 day track ---------- */
+.sunline{display:flex;align-items:flex-end;gap:clamp(24px,4.5vw,56px);flex-wrap:wrap;margin:0 0 22px}
+.sunline .su{display:flex;flex-direction:column;gap:4px}
+.sunline .sv{font-family:var(--mono);font-size:clamp(38px,5vw,64px);font-weight:300;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
+.sunline .sl{font-family:var(--mono);font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--seg-ink2)}
+.sunline .arrow{flex:1 1 56px;height:1px;background:var(--seg-rule);margin-bottom:24px;min-width:36px}
+.track-b{position:relative;height:112px;border-top:1px solid var(--seg-ink);border-bottom:1px solid var(--seg-rule);background:linear-gradient(90deg,#101C27 0 24.4%,#9DB9C6 25.0% 26.8%,#DCE7EA 27.6% 72.8%,#C9A98C 73.6% 75.4%,#101C27 76.0% 100%)}
+.track-b .bt{position:absolute;top:0;bottom:0;width:1px;background:rgba(20,28,34,.24)}
+.track-b .bt.night{background:rgba(255,255,255,.22)}
+.track-b .bd{position:absolute;top:50%;width:9px;height:9px;margin:-4.5px 0 0 -4.5px;border-radius:50%;background:var(--seg-dot);box-shadow:0 0 0 2px rgba(250,250,247,.85)}
+.track-labels{display:flex;justify-content:space-between;margin-top:8px;font-family:var(--mono);font-size:10px;color:var(--seg-ink2);font-variant-numeric:tabular-nums}
+.track-notes{display:flex;gap:14px 32px;flex-wrap:wrap;margin-top:16px;font-family:var(--mono);font-size:10.5px;letter-spacing:.03em;color:var(--seg-ink2)}
+.track-notes span{display:inline-flex;align-items:center;gap:8px}
+.track-notes i{width:7px;height:7px;border-radius:50%;background:var(--seg-dot);display:block;flex:0 0 auto}
+.day-visual{grid-column:3/13;display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:clamp(32px,5vw,72px);align-items:center;margin-top:44px;min-width:0}
+.day-copy{max-width:32em}
+.day-copy p{font-size:15px;line-height:1.72;color:var(--seg-ink2);margin:0 0 14px}
+.day-copy .big{font-size:clamp(21px,2.2vw,27px);line-height:1.42;color:var(--seg-ink);letter-spacing:-.015em;font-weight:500;margin-bottom:18px}
+
+/* ---------- S4 skin viewer ---------- */
+.skin-b{grid-column:3/13;display:grid;grid-template-columns:286px minmax(0,1fr);gap:clamp(28px,4vw,52px);align-items:stretch;margin-top:clamp(32px,4.5vw,52px);min-width:0}
+.skin-list-b{display:flex;flex-direction:column;justify-content:center;gap:0;min-width:0}
+.skin-row{display:grid;grid-template-columns:28px 40px minmax(0,1fr) auto;align-items:center;gap:12px;padding:11px 8px;border-top:1px solid var(--seg-rule);text-align:left;color:var(--seg-ink2);transition:color .15s,background-color .15s,border-color .15s;width:100%}
+.skin-row:last-child{border-bottom:1px solid var(--seg-rule)}
+.skin-row:hover{background:color-mix(in srgb,var(--seg-ink) 5%,transparent)}
+.skin-row .sn{font-family:var(--mono);font-size:10px;color:var(--seg-ink2)}
+.skin-row .sw{width:40px;height:46px;border:1px solid rgba(20,20,20,.14);border-radius:6px;background:var(--c-paper);position:relative;overflow:hidden;flex:0 0 auto}
+.skin-row .sw::before{content:"";position:absolute;left:5px;right:5px;top:6px;height:15px;border-radius:2px;background:var(--c-card);box-shadow:0 0 0 1px rgba(20,20,20,.06)}
+.skin-row .sw::after{content:"";position:absolute;left:7px;top:9px;width:6px;height:6px;border-radius:50%;background:var(--c-seal)}
+.skin-row .sname{font-size:14.5px;line-height:1.3;color:var(--seg-ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.skin-row .stier{font-family:var(--mono);font-size:9px;letter-spacing:.06em;text-transform:uppercase;color:var(--seg-ink2);border:1px solid var(--seg-rule);border-radius:999px;padding:2px 7px;white-space:nowrap}
+.skin-row .stier.is-pro{color:var(--seg-ink);border-color:color-mix(in srgb,var(--seg-ember) 55%,transparent)}
+.skin-row[aria-checked="true"]{color:var(--seg-ink);background:color-mix(in srgb,var(--seg-ink) 7%,transparent)}
+.skin-row[aria-checked="true"] .sname{font-weight:600}
+.skin-row[aria-checked="true"] .stier{background:var(--seg-ink);color:var(--seg-paper);border-color:var(--seg-ink)}
+.skin-stage-b{--s-paper:#F4F7F7;--s-card:#FFFFFF;--s-ink:#12242F;--s-ink2:#3E505C;--s-rule:#CBD6DB;--s-seal:#B8430A;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:52px 36px 28px;background:var(--s-paper);border:1px solid var(--s-rule);border-radius:16px;transition:background-color .28s ease,border-color .28s ease;overflow:hidden;min-width:0}
+.skin-stage-b::before{content:"";position:absolute;inset:0;background-image:var(--noise);background-size:160px 160px;opacity:.035;mix-blend-mode:multiply;pointer-events:none}
+.skin-tag{position:absolute;left:20px;top:18px;z-index:3;font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--s-ink2);border:1px solid var(--s-rule);border-radius:999px;padding:3px 10px;background:var(--s-card)}
+.skin-stage-b .shot-frame{width:min(100%, 300px);position:relative;z-index:2;border-color:var(--s-rule);background:var(--s-paper);box-shadow:0 24px 50px -24px rgba(18,36,47,.3)}
+.skin-meta{position:relative;z-index:3;width:100%;display:flex;align-items:baseline;justify-content:space-between;gap:12px 20px;color:var(--s-ink);border-top:1px solid var(--s-rule);padding-top:14px}
+.skin-meta b{font-size:15px;font-weight:600;white-space:nowrap}
+.skin-meta span{font-size:12.5px;line-height:1.55;color:var(--s-ink2);text-align:right}
+.noscript-skins{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:16px;margin-top:20px;grid-column:3/13}
+.noscript-skins figure{margin:0}
+.noscript-skins figcaption{font-size:12px;color:var(--seg-ink2);margin-top:6px;text-align:center}
+
+/* ---------- S5 pro ---------- */
+.pro-head{grid-column:3/13;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 24px;align-items:end;border-bottom:1px solid var(--seg-rule);padding-bottom:20px}
+.pro-head h2{margin-bottom:0}
+.pro-price{font-family:var(--mono);font-size:11px;letter-spacing:.03em;color:var(--seg-ink2);text-align:right;line-height:1.7;margin:0}
+.pro-list-b{grid-column:3/13;list-style:none;margin:0;padding:0}
+.pro-row{display:grid;grid-template-columns:44px minmax(0,1.05fr) minmax(0,1.35fr) auto;gap:clamp(14px,2.8vw,36px);align-items:baseline;padding:22px 0;border-bottom:1px solid var(--seg-rule)}
+.pro-row .pn{font-family:var(--mono);font-size:11px;color:var(--seg-ink2)}
+.pro-row h3{font-size:clamp(18px,1.75vw,22px);font-weight:600;line-height:1.35;letter-spacing:-.015em}
+.pro-row p{margin:0;font-size:14px;line-height:1.68;color:var(--seg-ink2)}
+.pro-row .pt{font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--seg-ink);border:1px solid color-mix(in srgb,var(--seg-ember) 60%,transparent);border-radius:999px;padding:3px 9px;white-space:nowrap}
+.pro-note{grid-column:3/13;margin:24px 0 0;font-size:14px;line-height:1.7;color:var(--seg-ink2);max-width:52em}
+
+/* ---------- S6 night ---------- */
+.night-cols{grid-column:3/13;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-top:44px}
+.night-col{border-top:1px solid var(--seg-rule);padding-top:16px;min-width:0}
+.night-col .nn{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--seg-ink2)}
+.night-col h3{font-size:20px;margin:10px 0 10px;font-weight:600}
+.night-col p{margin:0;font-size:14px;line-height:1.7;color:var(--seg-ink2)}
+.night-col .proline{display:inline-block;margin-top:10px;font-family:var(--mono);font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:var(--seg-ink);border:1px solid color-mix(in srgb,var(--seg-ember) 60%,transparent);border-radius:999px;padding:3px 8px}
+.night-actions{grid-column:3/13;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;margin-top:36px;padding-top:20px;border-top:1px solid var(--seg-rule);font-size:14px}
+.night-actions a{color:var(--seg-ink);text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--seg-rule);transition:text-decoration-color .2s}
+.night-actions a:hover{text-decoration-color:var(--seg-ember)}
+.site-note{grid-column:3/13;margin-top:28px;padding-top:16px;border-top:1px solid var(--seg-rule);display:flex;justify-content:space-between;gap:12px 24px;flex-wrap:wrap;font-family:var(--mono);font-size:10.5px;letter-spacing:.03em;color:var(--seg-ink2)}
+
+/* ---------- footer ---------- */
+.bfoot{margin-left:var(--rail-w);background:var(--env-paper);color:var(--env-ink);border-top:1px solid var(--env-rule);transition:background-color .4s,color .4s,border-color .4s}
+.bfoot-inner{max-width:1224px;margin:0 auto;padding:34px 48px calc(32px + env(safe-area-inset-bottom, 0px));display:flex;flex-direction:column;gap:22px}
+.bfoot-top{display:flex;align-items:center;justify-content:space-between;gap:16px 24px;flex-wrap:wrap}
+.bfoot-brand{display:flex;align-items:center;gap:10px}
+.bfoot-brand .bm{position:relative;width:18px;height:18px;border:1px solid currentColor;border-radius:50%;flex:0 0 auto}
+.bfoot-brand .bm::before{content:"";position:absolute;left:50%;top:-1px;bottom:-1px;width:1px;background:currentColor;opacity:.5}
+.bfoot-brand .bm::after{content:"";position:absolute;left:50%;top:50%;width:4px;height:4px;margin:-2px 0 0 -2px;border-radius:50%;background:var(--env-ember)}
+.bfoot-brand b{font-size:14px;font-weight:600}
+.bfoot-brand span{font-family:var(--mono);font-size:10px;letter-spacing:.12em;color:var(--env-ink2)}
+.bfoot-links{display:flex;gap:12px 22px;flex-wrap:wrap;font-size:13px}
+.bfoot-links a{color:var(--env-ink2);text-decoration:none;padding:4px 0}
+.bfoot-links a:hover{color:var(--env-ink);text-decoration:underline;text-underline-offset:4px}
+.bfoot-bottom{display:flex;align-items:center;justify-content:space-between;gap:14px 20px;flex-wrap:wrap;padding-top:16px;border-top:1px solid var(--env-rule);font-family:var(--mono);font-size:10.5px;letter-spacing:.03em;color:var(--env-ink2)}
+
+/* ---------- tablet (768px - 1199px) ---------- */
+@media(max-width:1199px){
+  :root{--rail-w:56px}
+  .bwrap{padding:0 32px}
+  .bfoot-inner{padding-left:32px;padding-right:32px}
+  .rail-ticks i{left:34px;width:8px}
+  .rail-ticks i.major{left:28px;width:12px}
+  .rail-labels span{left:6px;font-size:8.5px}
+  .rail-anchors a{padding-left:5px;font-size:9px;gap:5px}
+  .rail-now::before{left:5px}
+  .hero-copy{grid-column:3/8}
+  .hero-shot{grid-column:8/13;max-width:300px}
+  .maincol{grid-column:3/10}
+  .sidecol{grid-column:10/13}
+  .capture-visual{grid-template-columns:280px minmax(0,1fr)}
+  .day-visual{grid-template-columns:minmax(0,1fr) 280px}
+  .skin-b{grid-template-columns:248px minmax(0,1fr)}
+}
+
+/* ---------- mobile (< 768px): zero rail, 3px daylight bar, full width ---------- */
+@media(max-width:767px){
+  :root{--rail-w:0px;--head-h:56px}
+  body{font-size:16px}
+  .rail{display:none!important}
+  .mobile-sunbar{display:block}
+  main,.bfoot{margin-left:0}
+  .bhead{padding:env(safe-area-inset-top, 0px) calc(16px + env(safe-area-inset-right, 0px)) 0 calc(16px + env(safe-area-inset-left, 0px))}
+  .bbrand{gap:8px}
+  .bbrand .bm{width:20px;height:20px}
+  .bbrand b{font-size:14.5px}
+  .bbrand .bsub{display:none}
+  .bnav{display:none}
+  .head-pill{display:none}
+  .mhead-links{display:flex}
+  .bhead-tools{gap:10px}
+  .lang{font-size:11.5px;gap:3px}
+  .bwrap{padding:0 calc(18px + env(safe-area-inset-right, 0px)) 0 calc(18px + env(safe-area-inset-left, 0px))}
+  .bsec{padding:64px 0}
+  .hero-b{padding-top:calc(var(--head-h) + env(safe-area-inset-top, 0px) + 28px);padding-bottom:56px}
+  .horizon{height:76px}
+  .horizon.is-night{height:140px}
+  .bgrid{grid-template-columns:minmax(0,1fr);gap:24px}
+  .hourcol,.hero-copy,.hero-shot,.maincol,.sidecol,.bspan,.modes,.capture-visual,.day-visual,.skin-b,.pro-head,.pro-list-b,.pro-note,.night-cols,.night-actions,.site-note{grid-column:1/-1}
+  .hourblock{position:static;display:flex;align-items:baseline;gap:2px;line-height:1}
+  .hb-h{font-size:44px}
+  .hb-m{font-size:22px;margin-top:0}
+  .hb-label{margin-top:0;margin-left:12px;font-size:10px;line-height:1.35}
+  .hb-label .hb-sub{display:inline}
+  .hb-label .hb-sub::before{content:" · "}
+  .eyebrow{margin-bottom:14px;font-size:10px}
+  .hero-copy h1{font-size:32px;line-height:1.2;margin-bottom:14px;max-width:none}
+  .hero-sub{font-size:16px;margin-bottom:20px}
+  .sample{font-size:10.5px;gap:4px 8px}
+  .hero-cta{margin-top:20px;gap:12px 16px}
+  .hero-shot{max-width:300px;width:min(100%, 300px);justify-self:center;margin:4px auto 0}
+  .hero-note{display:none}
+  h2{font-size:26px;margin-bottom:14px}
+  .lede{font-size:16px}
+  .modes{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 16px;margin-top:16px}
+  .mode h3{font-size:18px;margin:8px 0 6px}
+  .mode p{font-size:13px}
+  .capture-visual{grid-template-columns:minmax(0,1fr);gap:22px;margin-top:20px}
+  .capture-visual .shot-frame{width:min(100%, 300px);margin-inline:auto}
+  .capture-quote{font-size:22px;max-width:none;margin-bottom:12px}
+  .sunline{gap:16px 24px;margin-bottom:16px}
+  .sunline .sv{font-size:36px}
+  .sunline .arrow{display:none}
+  .track-b{height:82px}
+  .track-notes{gap:8px 18px;font-size:10px}
+  .day-visual{grid-template-columns:minmax(0,1fr);gap:22px;margin-top:24px}
+  .day-copy .big{font-size:20px;margin-bottom:12px}
+  .day-visual .shot-frame{width:min(100%, 300px);margin-inline:auto}
+
+  /* Compact 3x2 skin pill grid right above screenshot so switcher + preview fit in one mobile screen */
+  .skin-b{grid-template-columns:minmax(0,1fr);gap:14px;margin-top:14px}
+  .skin-list-b{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .skin-row{display:grid;grid-template-columns:18px minmax(0,1fr);grid-template-rows:auto auto;align-items:center;gap:6px;padding:9px 10px;border:1px solid var(--seg-rule);border-radius:10px;background:color-mix(in srgb,var(--seg-paper) 82%,#fff)}
+  .skin-row:last-child{border-bottom:1px solid var(--seg-rule)}
+  .skin-row .sn{display:none}
+  .skin-row .sw{grid-column:1;grid-row:1;width:18px;height:18px;border-radius:50%}
+  .skin-row .sw::before,.skin-row .sw::after{display:none}
+  .skin-row .stier{grid-column:2;grid-row:1;justify-self:end;font-size:8px;padding:1px 5px}
+  .skin-row .sname{grid-column:1/-1;grid-row:2;font-size:12.5px;width:100%}
+  .skin-row[aria-checked="true"]{border-color:var(--seg-ink);background:var(--seg-ink);color:var(--seg-paper)}
+  .skin-row[aria-checked="true"] .sname{color:var(--seg-paper)}
+  .skin-row[aria-checked="true"] .stier{background:rgba(255,255,255,.16);color:var(--seg-paper);border-color:rgba(255,255,255,.35)}
+  .skin-stage-b{padding:42px 16px 16px;gap:14px;border-radius:14px}
+  .skin-tag{left:14px;top:12px;font-size:9px;padding:2px 8px}
+  .skin-stage-b .shot-frame{width:min(100%, 268px);border-radius:24px}
+  .skin-meta{flex-direction:column;align-items:flex-start;gap:4px;padding-top:10px}
+  .skin-meta b{font-size:14px}
+  .skin-meta span{text-align:left;font-size:12px}
+
+  .pro-head{grid-template-columns:minmax(0,1fr);gap:10px;padding-bottom:16px}
+  .pro-price{text-align:left;font-size:10.5px}
+  .pro-row{grid-template-columns:30px minmax(0,1fr);gap:6px 12px;padding:16px 0}
+  .pro-row p{grid-column:2;font-size:13.5px}
+  .pro-row .pt{grid-column:2;justify-self:start;margin-top:4px}
+  .pro-note{font-size:13px;margin-top:18px}
+  .night-cols{grid-template-columns:minmax(0,1fr);gap:20px;margin-top:20px}
+  .night-actions{margin-top:24px;padding-top:16px;gap:10px 18px}
+  .site-note{margin-top:20px;gap:8px 16px;font-size:10px}
+  .bfoot-inner{padding:26px calc(18px + env(safe-area-inset-right, 0px)) calc(26px + env(safe-area-inset-bottom, 0px)) calc(18px + env(safe-area-inset-left, 0px));gap:18px}
+  .bfoot-links{gap:10px 16px;font-size:12.5px}
+  .bfoot-bottom{flex-direction:column;align-items:flex-start;gap:10px}
+}
+@media(max-width:390px){
+  .modes{grid-template-columns:minmax(0,1fr);gap:14px}
+  .skin-row{padding:8px 8px}
+  .skin-row .sname{font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important;animation:none!important}
+}
+@media(prefers-contrast:more){
+  body::before,.skin-stage-b::before{display:none}
+  .shot-frame{border-width:2px}
+}
+@media(forced-colors:active){
+  .rail-now,.rail-now::before,.mobile-sunbar-fill{background:Highlight}
+}
+</style>
 </head>
 <body>
-  <main class="wrap">
-    <div class="brand"><span class="seal" aria-hidden="true">S</span><span>Solpage</span></div>
-    <h1>Solpage Support &amp; Privacy</h1>
-    <p class="lead">A local-first iPhone journal for text, photos, on-device speech transcription, and portable backups. No account required.</p>
-    <div class="grid">
-      <section class="card">
-        <h2>简体中文</h2>
-        <div class="links">
-          <a href="support.html?lang=zh-Hans">帮助与支持</a>
-          <a href="privacy.html?lang=zh-Hans">隐私说明</a>
-        </div>
-      </section>
-      <section class="card">
-        <h2>繁體中文</h2>
-        <div class="links">
-          <a href="support.html?lang=zh-Hant">說明與支援</a>
-          <a href="privacy.html?lang=zh-Hant">隱私權政策</a>
-        </div>
-      </section>
-      <section class="card">
-        <h2>English</h2>
-        <div class="links">
-          <a href="support.html?lang=en">Help &amp; Support</a>
-          <a href="privacy.html?lang=en">Privacy Policy</a>
-        </div>
-      </section>
+<a class="skip" href="#main" data-en="Skip to content">跳到正文</a>
+<div id="env" aria-hidden="true"></div>
+
+<header class="bhead" id="bhead">
+  <a class="bbrand" href="#h06" aria-label="Solpage 日迹">
+    <span class="bm" aria-hidden="true"></span>
+    <b>Solpage</b><span class="bsub">日迹</span>
+  </a>
+  <nav class="bnav" aria-label="页面导航">
+    <a href="#h09" data-en="Capture">记录</a>
+    <a href="#h12" data-en="Day track">日迹</a>
+    <a href="#h15" data-en="Paper">纸面</a>
+    <a href="#h18" data-en="Pro">Pro</a>
+    <a href="#h23" data-en="Data">数据</a>
+    <a href="./support.html" data-legal="support" data-en="Support">支持</a>
+  </nav>
+  <div class="bhead-tools">
+    <div class="mhead-links">
+      <a href="#h18">Pro</a>
+      <a href="./support.html" data-legal="support" data-en="Support">支持</a>
     </div>
-    <footer>
-      <span>Solpage for iOS</span>
-      <div style="display:flex;gap:1rem;flex-wrap:wrap;">
-        <a href="mailto:leonarldo.to@gmail.com">leonarldo.to@gmail.com</a>
-        <a href="https://github.com/Mxturl/solpage/issues" rel="noopener noreferrer">Feedback &amp; Issue Tracker (GitHub Issues)</a>
+    <div class="lang" role="group" aria-label="语言 / Language">
+      <button type="button" data-lang="zh" aria-pressed="true">中</button><span aria-hidden="true">/</span><button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+    <a class="head-pill" href="#h18" data-en="Solpage 1.0">Solpage 1.0</a>
+  </div>
+</header>
+
+<div class="mobile-sunbar" id="mobileSunbar" aria-hidden="true">
+  <div class="mobile-sunbar-fill" id="mobileSunbarFill"></div>
+</div>
+
+<nav class="rail" id="rail" data-seg="dawn" aria-label="当日时刻 / Hours of the day">
+  <div class="rail-ticks" id="railTicks" aria-hidden="true"></div>
+  <div class="rail-labels" aria-hidden="true">
+    <span style="top:8px">00</span><span style="bottom:8px">24</span>
+  </div>
+  <div class="rail-anchors" id="railAnchors">
+    <a href="#h06" data-hour="06" aria-current="true"><span>06</span></a>
+    <a href="#h09" data-hour="09"><span>09</span></a>
+    <a href="#h12" data-hour="12"><span>12</span></a>
+    <a href="#h15" data-hour="15"><span>15</span></a>
+    <a href="#h18" data-hour="18"><span>18</span></a>
+    <a href="#h23" data-hour="23"><span>23</span></a>
+  </div>
+  <div class="rail-now" id="railNow" style="top:25%"></div>
+</nav>
+
+<main id="main">
+  <!-- S1 · 06:00 Dawn -->
+  <section class="bsec hero-b" data-seg="dawn" data-hour="06" id="h06" aria-labelledby="h06-title">
+    <div class="bwrap bgrid">
+      <div class="hourcol">
+        <div class="hourblock" aria-hidden="true">
+          <span class="hb-h">06</span><span class="hb-m">:00</span>
+          <span class="hb-label" data-en="Sunrise<span class='hb-sub'>Dawn</span>">日出<span class="hb-sub">DAWN</span></span>
+        </div>
       </div>
-    </footer>
-  </main>
+      <div class="hero-copy">
+        <p class="eyebrow">SOLPAGE · 日迹</p>
+        <h1 id="h06-title" data-en="Log your day<br>by the sun.">把每一天，按太阳的刻度记下来。</h1>
+        <p class="hero-sub" data-en="A local-first life timeline for iPhone. Text, voice, photos and places, placed on your 24 hours.">本地优先的 iPhone 生活时间线。文字、语音、照片、位置，都落在当天的 24 小时上。</p>
+        <p class="sample"><span data-en="Sample">示例</span> · <b data-en="Shanghai · 20 March">上海 · 3 月 20 日</b> · <span data-en="sunrise 05:59 · sunset 18:05">日出 05:59 · 日落 18:05</span></p>
+        <div class="hero-cta">
+          <a class="btn-line" href="#h12"><span data-en="See the 24-hour track">看看一天怎么记</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6h8M6.5 2.5 10 6l-3.5 3.5"/></svg></a>
+          <span class="soonline" data-en="iPhone · Local-first · No account">iPhone · 本地优先 · 无需账号</span>
+        </div>
+      </div>
+      <div class="hero-shot">
+        <div class="shot-frame">
+          <img src="./assets/screenshots/zh-Hans/01-timeline.webp" data-shot="01-timeline.webp" width="780" height="1696" fetchpriority="high" decoding="async" alt="Solpage 日迹时间线首页实机界面（默认小蓝卡纸面，展示 24 小时日迹条、照片与语音记录）" data-alt-en="Solpage timeline screen on iPhone in the default Blue Card paper skin, showing the 24-hour day track, photo and voice entries">
+        </div>
+        <div class="shot-cap"><span>05:59 — 18:05</span><span data-en="Blue Card · default paper">小蓝卡 · 默认纸面</span></div>
+      </div>
+      <p class="hero-note" data-en="The page itself runs from sunrise to night: four natural paper temperatures and one vertical 24-hour ruler.">页面从日出走到静夜：四段自然光纸色，一条 24 小时时间标尺。</p>
+    </div>
+  </section>
+
+  <!-- S2 · 09:00 Dawn -->
+  <section class="bsec" data-seg="dawn" data-hour="09" id="h09" aria-labelledby="h09-title">
+    <div class="bwrap bgrid">
+      <div class="hourcol">
+        <div class="hourblock" aria-hidden="true">
+          <span class="hb-h">09</span><span class="hb-m">:00</span>
+          <span class="hb-label" data-en="Capture<span class='hb-sub'>Morning</span>">记录<span class="hb-sub">MORNING</span></span>
+        </div>
+      </div>
+      <div class="maincol">
+        <p class="eyebrow" data-en="Capture">记录</p>
+        <h2 id="h09-title" data-en="Capture it as it happens.">想到就记，按下就有。</h2>
+        <p class="lede" data-en="A line, a voice note, a photo or a place. Four ways in, one entry out — with Apple on-device voice transcription¹.">写一句、说一段、拍一张，或留下一个位置。四种入口落在同一条记录里，语音由 Apple 端侧离线转写¹。</p>
+        <p class="small" style="margin-top:16px" data-en="¹ On-device transcription requires a supported device and language (Simplified Chinese, Traditional Chinese, or English).">¹ 端侧转写需设备与所选语言支持（支持简体中文、繁体中文与英语）。</p>
+      </div>
+      <div class="sidecol">
+        <p class="small" style="margin:0" data-en="Text, voice, photo and place sit side by side in the same capture bar. No folders or tags required before you write.">文字、语音、照片、位置并列在同一个快捷底栏里。不用先建文件夹，也不用先想标签。</p>
+      </div>
+      <div class="modes">
+        <div class="mode"><span class="n">01</span><h3 data-en="Text">文字</h3><p data-en="The one line you want to keep. Written before it slips away.">此刻想留住的一句话。趁还记得，先写下来。</p></div>
+        <div class="mode"><span class="n">02</span><h3 data-en="Voice">语音</h3><p data-en="Recorded here, transcribed on this iPhone by Apple. The audio stays put.">在这里录，在这台 iPhone 上由 Apple 端侧转写。录音留在本机。</p></div>
+        <div class="mode"><span class="n">03</span><h3 data-en="Photos">照片</h3><p data-en="Photos and videos stay inside the timeline entry, not in a separate gallery.">照片和视频跟着文字留在时间线里，不另开一个相册。</p></div>
+        <div class="mode"><span class="n">04</span><h3 data-en="Places">位置</h3><p data-en="A place name and a coordinate, attached to the moment.">一个地名和一组坐标，留在记录本身。</p></div>
+      </div>
+      <div class="capture-visual">
+        <div class="shot-frame">
+          <img src="./assets/screenshots/zh-Hans/02-capture.webp" data-shot="02-capture.webp" width="780" height="1696" loading="lazy" decoding="async" alt="Solpage 展开态编辑面板实机界面，含深色蒙板、右上角独立语音键与底部工具栏" data-alt-en="Solpage expanded capture sheet on iPhone with dark scrim, top-right microphone button and compact attachment toolbar">
+        </div>
+        <div>
+          <p class="capture-quote" data-en="“Say it once. Read it later. The recording stays on this iPhone.”">“说一遍，之后读文字。录音留在这台手机上。”</p>
+          <p class="small" style="max-width:32em;margin:0" data-en="Transcription uses Apple's on-device speech recognition. Only if you turn on optional Custom AI in Pro does task text go to an endpoint you chose.">转写使用 Apple 系统端侧语音识别。只有你在 Pro 中主动配置并授权自定义 AI 时，任务文字才会发往你选择的端点。</p>
+          <div class="capture-foot"><i></i><span data-en="On-device transcription · Apple Speech">端侧语音转写 · Apple 系统识别</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="horizon" data-from="dawn" data-to="noon" aria-hidden="true"></div>
+
+  <!-- S3 · 12:00 Noon -->
+  <section class="bsec" data-seg="noon" data-hour="12" id="h12" aria-labelledby="h12-title">
+    <div class="bwrap bgrid">
+      <div class="hourcol">
+        <div class="hourblock" aria-hidden="true">
+          <span class="hb-h">12</span><span class="hb-m">:00</span>
+          <span class="hb-label" data-en="Day track<span class='hb-sub'>Solar noon</span>">日迹<span class="hb-sub">SOLAR NOON</span></span>
+        </div>
+      </div>
+      <div class="maincol">
+        <p class="eyebrow" data-en="The day track">日迹</p>
+        <h2 id="h12-title" data-en="One day, one 24-hour track.">一天，一条 24 小时日迹。</h2>
+        <p class="lede" data-en="Sunrise and sunset are calculated on your device with NOAA's algorithm — no network needed for that step.">日出日落在你的设备上按 NOAA 算法计算，这一步不需要联网。</p>
+      </div>
+      <div class="sidecol">
+        <p class="small" style="margin:0" data-en="Sample values for Shanghai on 20 March (05:59 – 18:05). In the app, the daylight band follows the city you choose or your device time zone.">图示为上海 3 月 20 日的计算样例（05:59 – 18:05）。在 App 中，日照带随你选定的日照城市或系统时区自动计算。</p>
+      </div>
+      <div class="bspan">
+        <div class="sunline">
+          <div class="su"><span class="sv">05:59</span><span class="sl" data-en="Sunrise">日出</span></div>
+          <span class="arrow" aria-hidden="true"></span>
+          <div class="su"><span class="sv">18:05</span><span class="sl" data-en="Sunset">日落</span></div>
+        </div>
+        <div class="track-b" id="bigTrack" role="img" aria-label="示例：3 月 20 日上海，日出 05:59，日落 18:05，日迹条上标出当日记录时刻"></div>
+        <div class="track-labels" aria-hidden="true"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></div>
+        <div class="track-notes">
+          <span><i></i><span data-en="Ember dot = the moment you wrote">灼点 = 记录时刻</span></span>
+          <span><i style="background:transparent;border:1px solid var(--seg-ink)"></i><span data-en="Daylight band = calculated on device (NOAA)">日照区间 = 本机计算（NOAA）</span></span>
+        </div>
+      </div>
+      <div class="day-visual">
+        <div class="day-copy">
+          <p class="big" data-en="See an entire month of days, lined up hour by hour.">把整月的一天叠在一起，一眼看出哪天记过、几点记的。</p>
+          <p data-en="In the Calendar tab, each row is one 24-hour day. The pale band marks daylight; each orange spark is an entry you kept.">在日历视图里，每一行都是一条 24 小时日迹。浅色带是当天的日照，每个橙色亮点都是一条留下的记录。</p>
+          <p data-en="Only sunrise and sunset calculation is offline by NOAA algorithm; optional actions such as map place search or custom AI connect only when you trigger them.">NOAA 离线计算仅用于日出日落与日照带；地图选点或自定义 AI 等联网功能只会在你主动触发时执行。</p>
+        </div>
+        <div class="shot-frame">
+          <img src="./assets/screenshots/zh-Hans/03-calendar.webp" data-shot="03-calendar.webp" width="780" height="1696" loading="lazy" decoding="async" alt="Solpage 日历月视图实机界面，展示整月 24 小时日迹矩阵与当日记录列表" data-alt-en="Solpage calendar month view on iPhone showing the 24-hour daylight matrix and entries for 20 March">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S4 · 15:00 Noon -->
+  <section class="bsec" data-seg="noon" data-hour="15" id="h15" aria-labelledby="h15-title">
+    <div class="bwrap bgrid">
+      <div class="hourcol">
+        <div class="hourblock" aria-hidden="true">
+          <span class="hb-h">15</span><span class="hb-m">:00</span>
+          <span class="hb-label" data-en="Paper<span class='hb-sub'>Afternoon</span>">纸面<span class="hb-sub">AFTERNOON</span></span>
+        </div>
+      </div>
+      <div class="maincol">
+        <p class="eyebrow" data-en="Paper">纸面</p>
+        <h2 id="h15-title" data-en="Six light papers, one day, different moods.">六种纸面，换一种心情读同一天。</h2>
+        <p class="lede" data-en="“Blue Card” is free by default. Five curated light paper skins unlock with Pro.">默认「小蓝卡」免费；另外五款精选浅色纸面属于 Pro。</p>
+      </div>
+      <div class="sidecol">
+        <p class="small" style="margin:0" data-en="Same entries, same day — real screenshots across all six skins. Tap any paper swatch to preview.">同一天、同一组记录，六套皮肤的实机截图对照。点击色卡即可实时切换纸面。</p>
+      </div>
+      <div class="skin-b">
+        <div class="skin-list-b" id="skinListB" role="radiogroup" aria-label="选择纸面 / Choose paper skin"></div>
+        <div class="skin-stage-b" id="skinStageB">
+          <span class="skin-tag" id="skinTagB">默认纸面 · 免费</span>
+          <div class="shot-frame">
+            <img id="stageImgB" src="./assets/screenshots/zh-Hans/skin-xiaolanka.webp" width="780" height="1696" loading="lazy" decoding="async" alt="Solpage 小蓝卡纸面实机时间线截图">
+          </div>
+          <div class="skin-meta" aria-live="polite">
+            <b id="skinNameB">小蓝卡</b>
+            <span id="skinDescB">蓝灰纸面，像用了很多年的索引卡。</span>
+          </div>
+        </div>
+      </div>
+      <noscript>
+        <div class="noscript-skins">
+          <figure><div class="shot-frame"><img src="./assets/screenshots/zh-Hans/skin-qingkong.webp" width="780" height="1696" alt="晴空"></div><figcaption>晴空 · Pro</figcaption></figure>
+          <figure><div class="shot-frame"><img src="./assets/screenshots/zh-Hans/skin-tianqing.webp" width="780" height="1696" alt="天青"></div><figcaption>天青 · Pro</figcaption></figure>
+          <figure><div class="shot-frame"><img src="./assets/screenshots/zh-Hans/skin-chenxing.webp" width="780" height="1696" alt="晨杏"></div><figcaption>晨杏 · Pro</figcaption></figure>
+          <figure><div class="shot-frame"><img src="./assets/screenshots/zh-Hans/skin-xiangri.webp" width="780" height="1696" alt="向日"></div><figcaption>向日 · Pro</figcaption></figure>
+          <figure><div class="shot-frame"><img src="./assets/screenshots/zh-Hans/skin-liubai.webp" width="780" height="1696" alt="留白"></div><figcaption>留白 · Pro</figcaption></figure>
+        </div>
+      </noscript>
+    </div>
+  </section>
+
+  <div class="horizon" data-from="noon" data-to="dusk" aria-hidden="true"></div>
+
+  <!-- S5 · 18:00 Dusk -->
+  <section class="bsec" data-seg="dusk" data-hour="18" id="h18" aria-labelledby="h18-title">
+    <div class="bwrap bgrid">
+      <div class="hourcol">
+        <div class="hourblock" aria-hidden="true">
+          <span class="hb-h">18</span><span class="hb-m">:00</span>
+          <span class="hb-label" data-en="Dusk<span class='hb-sub'>One-time</span>">暮<span class="hb-sub">买断</span></span>
+        </div>
+      </div>
+      <div class="bspan pro-head">
+        <div>
+          <p class="eyebrow">PRO</p>
+          <h2 id="h18-title" data-en="Pro · One-time purchase">Pro · 一次性买断</h2>
+        </div>
+        <p class="pro-price" data-en="One-time purchase, not a subscription.<br>Price as shown on the App Store in your region.">以 App Store 所在地区显示为准<br>一次性买断，非订阅</p>
+      </div>
+      <ol class="pro-list-b">
+        <li class="pro-row">
+          <span class="pn">01</span>
+          <h3 data-en="Five curated light paper skins">五款精选浅色纸面皮肤</h3>
+          <p data-en="Clear Sky, Celadon, Apricot Dawn, Sunflower and White Space. Blue Card stays free.">晴空、天青、晨杏、向日、留白。「小蓝卡」默认免费。</p>
+          <span class="pt">Pro</span>
+        </li>
+        <li class="pro-row">
+          <span class="pn">02</span>
+          <h3 data-en="HD paper long-image &amp; PDF export">高清纸墨长图与 PDF 导出</h3>
+          <p data-en="Export a journal as crisp long-image pages or PDF to save, print or share.">把手记导出为高清纸墨长图或 PDF，方便保存、打印或发给想分享的人。</p>
+          <span class="pt">Pro</span>
+        </li>
+        <li class="pro-row">
+          <span class="pn">03</span>
+          <h3 data-en="Spending insights &amp; CSV export">消费分析与 CSV 导出</h3>
+          <p data-en="Review spending by category and trend, and export structured CSV files.">按分类与时间趋势查看花费，支持导出标准 CSV 文件。</p>
+          <span class="pt">Pro</span>
+        </li>
+        <li class="pro-row">
+          <span class="pn">04</span>
+          <h3 data-en="Passphrase-encrypted .rijibkp backup">口令加密 .rijibkp 备份</h3>
+          <p data-en="Create AES-GCM encrypted .rijibkp archives with a passphrase you set. Existing encrypted backups remain restorable for free.">用你设定的口令生成本地加密的 .rijibkp 备份包；已有加密备份始终可免费恢复。</p>
+          <span class="pt">Pro</span>
+        </li>
+        <li class="pro-row">
+          <span class="pn">05</span>
+          <h3 data-en="Custom AI — your endpoint, your API key">自定义 AI —— 使用你自备的端点与 API Key</h3>
+          <p data-en="Off by default. Connects to an OpenAI-compatible or Anthropic-compatible HTTPS endpoint you supply; task text is sent only to the service you authorize.">默认关闭。支持你自备的 OpenAI 或 Anthropic 兼容 HTTPS 端点，仅在你配置并授权后将任务文字发往你自选的服务。</p>
+          <span class="pt">Pro</span>
+        </li>
+      </ol>
+      <p class="pro-note" data-en="Free already includes unlimited local entries (text, photos, voice, video), Apple on-device voice transcription, search, calendar, 24-hour day track, journal editing, standard sharing and full ZIP backup &amp; import. Pro unlocks only the five features above.">免费版已完整包含不限量本机记录（文字、照片、录音、视频）、Apple 端侧语音转写、搜索、日历与 24 小时日迹、手记基本编辑、标准分享以及 ZIP 完整备份与导入。Pro 仅用于解锁以上五项进阶能力。</p>
+    </div>
+  </section>
+
+  <div class="horizon is-night" data-from="dusk" data-to="night" aria-hidden="true"></div>
+
+  <!-- S6 · 23:00 Night -->
+  <section class="bsec" data-seg="night" data-hour="23" id="h23" aria-labelledby="h23-title">
+    <div class="bwrap bgrid">
+      <div class="hourcol">
+        <div class="hourblock" aria-hidden="true">
+          <span class="hb-h">23</span><span class="hb-m">:00</span>
+          <span class="hb-label" data-en="Night<span class='hb-sub'>Your data</span>">静夜<span class="hb-sub">YOUR DATA</span></span>
+        </div>
+      </div>
+      <div class="maincol">
+        <p class="eyebrow" data-en="Your data">数据归你</p>
+        <h2 id="h23-title" data-en="The night is yours. So is the data.">夜是你的，数据也是。</h2>
+        <p class="lede" data-en="No account, no developer server holding your entries. Everything lives on your iPhone, and you control when it leaves.">无需注册账号，也没有开发者服务器替你保管日记。记录保存在你的 iPhone 上，何时带走由你决定。</p>
+      </div>
+      <div class="night-cols">
+        <div class="night-col">
+          <span class="nn">01 / LOCAL</span>
+          <h3 data-en="Local-first">本地优先</h3>
+          <p data-en="Entries, journals, photos, audio and transcriptions are stored on your device. Voice uses Apple's on-device speech recognition.">记录、手记、照片、录音与转写结果保存在你的设备上。语音转写仅使用 Apple 端侧识别。</p>
+        </div>
+        <div class="night-col">
+          <span class="nn">02 / BACKUP</span>
+          <h3 data-en="Full backup, two ways">完整备份</h3>
+          <p data-en="Free: full ZIP backup and import for moving phones. Pro: passphrase-encrypted .rijibkp archives.">免费：ZIP 完整备份与导入，换机随时带走。Pro：支持口令加密的 .rijibkp 备份。</p>
+          <span class="proline">ZIP Free · .rijibkp Pro</span>
+        </div>
+        <div class="night-col">
+          <span class="nn">03 / AI</span>
+          <h3 data-en="AI only if you configure it">AI 由你决定</h3>
+          <p data-en="Custom AI is an optional Pro feature, off until you enter your own endpoint and API key. Task text is sent to the service you choose under its terms.">自定义 AI 为可选 Pro 功能，默认关闭。仅在你填写自备端点与 API Key 并授权后启用，内容发往你自选的服务并适用该服务条款。</p>
+          <span class="proline">Pro · Optional</span>
+        </div>
+      </div>
+      <div class="night-actions">
+        <a href="./privacy.html" data-legal="privacy" data-en="Read Privacy Policy →">阅读隐私说明 →</a>
+        <a href="./support.html" data-legal="support" data-en="Help &amp; Support →">帮助与支持 →</a>
+        <a href="https://github.com/Mxturl/solpage/issues" target="_blank" rel="noopener noreferrer" data-en="Report an issue on GitHub →">在 GitHub 反馈问题 →</a>
+        <a href="mailto:leonarldo.to@gmail.com">leonarldo.to@gmail.com</a>
+      </div>
+      <div class="site-note">
+        <span data-en="This site uses no cookies, no third-party fonts and no analytics.">本网站不使用 Cookie，不加载第三方字体，也不接入任何统计脚本。</span>
+        <span>Solpage 1.0.0 · iOS</span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="bfoot">
+  <div class="bfoot-inner">
+    <div class="bfoot-top">
+      <div class="bfoot-brand"><span class="bm" aria-hidden="true"></span><b>Solpage</b><span>日迹 · v1.0.0</span></div>
+      <nav class="bfoot-links" aria-label="页脚链接">
+        <a href="./privacy.html" data-legal="privacy" data-en="Privacy Policy">隐私说明</a>
+        <a href="./support.html" data-legal="support" data-en="Support">帮助与支持</a>
+        <a href="https://github.com/Mxturl/solpage/issues" target="_blank" rel="noopener noreferrer" data-en="GitHub Issues">问题反馈</a>
+        <a href="mailto:leonarldo.to@gmail.com">leonarldo.to@gmail.com</a>
+      </nav>
+    </div>
+    <div class="bfoot-bottom">
+      <span>© 2026 Solpage</span>
+      <span data-en="No cookies, no analytics. Local-first life timeline for iPhone.">无 Cookie、无统计。本地优先的 iPhone 生活时间线。</span>
+      <div class="lang" role="group" aria-label="语言 / Language">
+        <button type="button" data-lang="zh" aria-pressed="true">中</button><span aria-hidden="true">/</span><button type="button" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  const SKINS = [
+    { id:"xiaolanka", zh:"小蓝卡", en:"Blue Card", tier:"free",
+      descZh:"蓝灰纸面，像用了很多年的索引卡。", descEn:"Blue-grey paper, like a well-used index card.",
+      pal:{ paper:"#F4F7F7", card:"#FFFFFF", ink:"#12242F", ink2:"#3E505C", rule:"#CBD6DB", seal:"#B8430A" } },
+    { id:"qingkong", zh:"晴空", en:"Clear Sky", tier:"pro",
+      descZh:"天光更亮，蓝色更轻。", descEn:"Brighter daylight with a lighter sky tint.",
+      pal:{ paper:"#F6FAFC", card:"#FFFFFF", ink:"#10283A", ink2:"#35505F", rule:"#CFE0E9", seal:"#B03F0A" } },
+    { id:"tianqing", zh:"天青", en:"Celadon", tier:"pro",
+      descZh:"青瓷一样的绿灰，克制安静。", descEn:"A quiet celadon grey-green glaze.",
+      pal:{ paper:"#F5F9F6", card:"#FFFFFF", ink:"#132B26", ink2:"#35514A", rule:"#CADBD3", seal:"#AC3E0A" } },
+    { id:"chenxing", zh:"晨杏", en:"Apricot Dawn", tier:"pro",
+      descZh:"杏色暖光，适合清晨与手记阅读。", descEn:"Warm apricot light for mornings and journals.",
+      pal:{ paper:"#FDF8F4", card:"#FFFFFF", ink:"#2B211C", ink2:"#57453A", rule:"#EBDBCF", seal:"#A93A10" } },
+    { id:"xiangri", zh:"向日", en:"Sunflower", tier:"pro",
+      descZh:"阳光晒过的淡黄素纸。", descEn:"Sun-warmed pale yellow paper.",
+      pal:{ paper:"#FEFCF2", card:"#FFFFFF", ink:"#2A2510", ink2:"#524A28", rule:"#ECE2B8", seal:"#A63A08" } },
+    { id:"liubai", zh:"留白", en:"White Space", tier:"pro",
+      descZh:"近乎纯白，只留一条细线。", descEn:"Almost pure white with hairline rules.",
+      pal:{ paper:"#FFFFFF", card:"#F4F6F7", ink:"#16222A", ink2:"#46545C", rule:"#DEE3E6", seal:"#B8430A" } }
+  ];
+
+  const SEG_COLORS = { dawn:"#EFEEF2", noon:"#FAFAF7", dusk:"#F3E9DC", night:"#15171C" };
+  const SEG_INK    = { dawn:"#1E2430", noon:"#141414", dusk:"#2A1E14", night:"#E9E6DF" };
+  const SEG_INK2   = { dawn:"#4F5866", noon:"#565656", dusk:"#6A5443", night:"#A7A39A" };
+  const SEG_RULE   = { dawn:"#D6D5DC", noon:"#D9D7D0", dusk:"#DCCDB9", night:"#34373F" };
+
+  let currentLang = "zh";
+  let selectedSkin = SKINS[0];
+
+  const $ = (s, r) => (r || document).querySelector(s);
+  const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+  const reduced = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const getSkin = id => SKINS.find(s => s.id === id) || SKINS[0];
+  const localeDir = () => currentLang === "en" ? "en-US" : "zh-Hans";
+
+  function shotUrl(file){
+    return "./assets/screenshots/" + localeDir() + "/" + file;
+  }
+
+  function preloadSkins(){
+    SKINS.forEach(s => {
+      const im = new Image();
+      im.src = shotUrl("skin-" + s.id + ".webp");
+    });
+  }
+
+  /* ----- i18n ----- */
+  function initLangCache(){
+    $$("[data-en]").forEach(el => {
+      if(!el.dataset.zh) el.dataset.zh = el.innerHTML;
+    });
+    $$("img[data-alt-en]").forEach(im => {
+      if(!im.dataset.altZh) im.dataset.altZh = im.alt;
+    });
+  }
+
+  function setLang(lang){
+    currentLang = lang === "en" ? "en" : "zh";
+    document.documentElement.lang = currentLang === "en" ? "en" : "zh-Hans";
+    document.title = currentLang === "en"
+      ? "Solpage · Log your day by the sun"
+      : "Solpage 日迹 · 把每一天，按太阳的刻度记下来";
+
+    $$("[data-en]").forEach(el => {
+      el.innerHTML = currentLang === "en" ? el.dataset.en : el.dataset.zh;
+    });
+    $$(".lang button").forEach(btn => {
+      btn.setAttribute("aria-pressed", String(btn.dataset.lang === currentLang));
+    });
+    $$("img[data-shot]").forEach(im => {
+      im.src = shotUrl(im.dataset.shot);
+      if(im.dataset.altEn && im.dataset.altZh){
+        im.alt = currentLang === "en" ? im.dataset.altEn : im.dataset.altZh;
+      }
+    });
+    const legalParam = currentLang === "en" ? "en" : "zh-Hans";
+    $$("a[data-legal]").forEach(a => {
+      const base = a.dataset.legal === "privacy" ? "./privacy.html" : "./support.html";
+      a.href = base + "?lang=" + legalParam;
+    });
+
+    updateSkinStage();
+    preloadSkins();
+  }
+
+  /* ----- skin switcher ----- */
+  function renderSkinList(){
+    const list = $("#skinListB");
+    if(!list) return;
+    list.innerHTML = SKINS.map((s, i) =>
+      '<button type="button" class="skin-row" role="radio" data-skin="' + s.id + '" aria-checked="' + (i === 0 ? "true" : "false") + '" tabindex="' + (i === 0 ? "0" : "-1") + '">' +
+        '<span class="sn">0' + (i + 1) + '</span>' +
+        '<span class="sw" style="--c-paper:' + s.pal.paper + ';--c-card:' + s.pal.card + ';--c-seal:' + s.pal.seal + '" aria-hidden="true"></span>' +
+        '<span class="sname" data-en="' + s.en + '">' + s.zh + '</span>' +
+        '<span class="stier' + (s.tier === "pro" ? " is-pro" : "") + '" data-en="' + (s.tier === "free" ? "Free" : "Pro") + '">' + (s.tier === "free" ? "免费" : "Pro") + '</span>' +
+      '</button>'
+    ).join("");
+  }
+
+  function updateSkinStage(){
+    const s = selectedSkin;
+    const stage = $("#skinStageB");
+    const img = $("#stageImgB");
+    const nm = $("#skinNameB");
+    const ds = $("#skinDescB");
+    const tag = $("#skinTagB");
+    if(stage){
+      stage.style.setProperty("--s-paper", s.pal.paper);
+      stage.style.setProperty("--s-card", s.pal.card);
+      stage.style.setProperty("--s-ink", s.pal.ink);
+      stage.style.setProperty("--s-ink2", s.pal.ink2);
+      stage.style.setProperty("--s-rule", s.pal.rule);
+      stage.style.setProperty("--s-seal", s.pal.seal);
+    }
+    if(img){
+      const nextSrc = shotUrl("skin-" + s.id + ".webp");
+      if(img.getAttribute("src") !== nextSrc){
+        img.src = nextSrc;
+        if(!reduced() && img.animate){
+          img.animate([{opacity:.68},{opacity:1}], {duration:220, easing:"cubic-bezier(.2,.7,.3,1)"});
+        }
+      }
+      img.alt = currentLang === "en"
+        ? "Solpage timeline screenshot in " + s.en + " paper skin"
+        : "Solpage " + s.zh + " 纸面实机时间线截图";
+    }
+    if(nm) nm.textContent = currentLang === "en" ? s.en : s.zh;
+    if(ds) ds.textContent = currentLang === "en" ? s.descEn : s.descZh;
+    if(tag){
+      tag.textContent = s.tier === "free"
+        ? (currentLang === "en" ? "Default paper · Free" : "默认纸面 · 免费")
+        : (currentLang === "en" ? "Curated paper · Pro" : "精选纸面 · Pro");
+    }
+  }
+
+  function selectSkin(id, focus){
+    selectedSkin = getSkin(id);
+    $$(".skin-row").forEach(btn => {
+      const on = btn.dataset.skin === selectedSkin.id;
+      btn.setAttribute("aria-checked", String(on));
+      btn.tabIndex = on ? 0 : -1;
+      if(on && focus) btn.focus();
+    });
+    updateSkinStage();
+  }
+
+  /* ----- desktop rail + big day track ----- */
+  function buildRail(){
+    const ticks = $("#railTicks");
+    if(!ticks) return;
+    ticks.innerHTML = Array.from({length:25}, (_, i) => {
+      const major = i % 6 === 0;
+      return '<i class="' + (major ? "major" : "") + '" style="top:' + (i / 24 * 100) + '%"></i>';
+    }).join("");
+    $$(".rail-anchors a").forEach(a => {
+      a.style.top = (+a.dataset.hour / 24 * 100) + "%";
+    });
+  }
+
+  function buildBigTrack(){
+    const el = $("#bigTrack");
+    if(!el) return;
+    let html = "";
+    for(let i = 1; i < 24; i++){
+      const night = i < 6 || i > 18;
+      html += '<span class="bt' + (night ? " night" : "") + '" style="left:' + (i / 24 * 100) + '%"></span>';
+    }
+    [9.67, 11.25, 14.5].forEach(t => {
+      html += '<span class="bd" style="left:' + (t / 24 * 100) + '%"></span>';
+    });
+    el.innerHTML = html;
+  }
+
+  /* ----- natural light scroll environment ----- */
+  function hexRgb(h){
+    const n = parseInt(h.replace("#",""), 16);
+    return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+  }
+  function mix(a, b, t){
+    const A = hexRgb(a), B = hexRgb(b);
+    return "rgb(" + A.map((v, i) => Math.round(v + (B[i] - v) * t)).join(",") + ")";
+  }
+  function duskNight(t){
+    const stops = [
+      [0, [243, 233, 220]],
+      [.32, [224, 190, 154]],
+      [.58, [128, 88, 64]],
+      [.8, [54, 40, 35]],
+      [1, [21, 23, 28]]
+    ];
+    for(let i = 0; i < stops.length - 1; i++){
+      const a = stops[i], b = stops[i + 1];
+      if(t >= a[0] && t <= b[0]){
+        const u = (t - a[0]) / (b[0] - a[0]);
+        return "rgb(" + a[1].map((v, j) => Math.round(v + (b[1][j] - v) * u)).join(",") + ")";
+      }
+    }
+    return "#15171C";
+  }
+  function luminance(rgb){
+    const m = rgb.match(/(\d+),\s*(\d+),\s*(\d+)/);
+    if(!m) return 1;
+    const a = [m[1], m[2], m[3]].map(v => {
+      v = +v / 255;
+      return v <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4);
+    });
+    return .2126 * a[0] + .7152 * a[1] + .0722 * a[2];
+  }
+
+  function updateEnv(){
+    const secs = $$(".bsec");
+    if(!secs.length) return;
+    const probe = window.scrollY + window.innerHeight * .24;
+    let active = secs[0];
+    secs.forEach(s => {
+      const top = s.getBoundingClientRect().top + window.scrollY;
+      if(top <= probe) active = s;
+    });
+    let seg = active.dataset.seg;
+    let paper = SEG_COLORS[seg];
+    $$(".horizon").forEach(h => {
+      const top = h.getBoundingClientRect().top + window.scrollY;
+      const bottom = top + h.offsetHeight;
+      if(probe >= top && probe < bottom && h.offsetHeight > 0){
+        const t = (probe - top) / h.offsetHeight;
+        const from = h.dataset.from, to = h.dataset.to;
+        paper = to === "night"
+          ? duskNight(t)
+          : mix(SEG_COLORS[from], SEG_COLORS[to], t * t * (3 - 2 * t));
+        seg = t < .5 ? from : to;
+        if(t > .55 && h.nextElementSibling && h.nextElementSibling.classList.contains("bsec")){
+          active = h.nextElementSibling;
+        }
+      }
+    });
+    const dark = luminance(paper) < .34;
+    const root = document.documentElement.style;
+    root.setProperty("--env-paper", paper);
+    root.setProperty("--env-ink", dark ? SEG_INK.night : SEG_INK[seg] || SEG_INK.dawn);
+    root.setProperty("--env-ink2", dark ? SEG_INK2.night : SEG_INK2[seg] || SEG_INK2.dawn);
+    root.setProperty("--env-rule", dark ? SEG_RULE.night : SEG_RULE[seg] || SEG_RULE.dawn);
+    root.setProperty("--env-ember", dark ? "#F08A4B" : "#C2410C");
+
+    const rail = $("#rail");
+    if(rail) rail.dataset.seg = dark ? "night" : seg;
+
+    const hour = parseInt(active.dataset.hour || "6", 10);
+    const anchor = $('.rail-anchors a[data-hour="' + String(hour).padStart(2, "0") + '"]');
+    $$(".rail-anchors a").forEach(a => a.setAttribute("aria-current", String(a === anchor)));
+    const now = $("#railNow");
+    if(now) now.style.top = (hour / 24 * 100) + "%";
+
+    const fill = $("#mobileSunbarFill");
+    if(fill){
+      const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      const pct = Math.min(100, Math.max(4, (window.scrollY / maxScroll) * 100));
+      fill.style.width = pct.toFixed(1) + "%";
+    }
+  }
+
+  /* ----- bootstrap ----- */
+  function init(){
+    buildRail();
+    buildBigTrack();
+    renderSkinList();
+    initLangCache();
+
+    const params = new URLSearchParams(window.location.search);
+    const urlLang = (params.get("lang") || "").toLowerCase();
+    setLang(urlLang.startsWith("en") ? "en" : "zh");
+    updateEnv();
+
+    $$(".lang button").forEach(btn => {
+      btn.addEventListener("click", () => {
+        setLang(btn.dataset.lang);
+        try {
+          const u = new URL(window.location.href);
+          u.searchParams.set("lang", currentLang);
+          history.replaceState(null, "", u);
+        } catch(e){}
+      });
+    });
+
+    const list = $("#skinListB");
+    if(list){
+      list.addEventListener("click", e => {
+        const b = e.target.closest(".skin-row");
+        if(b) selectSkin(b.dataset.skin, false);
+      });
+      list.addEventListener("keydown", e => {
+        const btns = $$(".skin-row", list);
+        const i = btns.indexOf(document.activeElement);
+        if(i < 0) return;
+        let n = -1;
+        if(e.key === "ArrowDown" || e.key === "ArrowRight") n = (i + 1) % btns.length;
+        if(e.key === "ArrowUp" || e.key === "ArrowLeft") n = (i - 1 + btns.length) % btns.length;
+        if(e.key === "Home") n = 0;
+        if(e.key === "End") n = btns.length - 1;
+        if(n >= 0){ e.preventDefault(); selectSkin(btns[n].dataset.skin, true); }
+      });
+    }
+
+    let tick = 0;
+    const onScroll = () => {
+      if(tick) return;
+      tick = requestAnimationFrame(() => { tick = 0; updateEnv(); });
+    };
+    window.addEventListener("scroll", onScroll, { passive:true });
+    window.addEventListener("resize", updateEnv, { passive:true });
+
+    window.SolpageWeb = { setLang, selectSkin };
+  }
+
+  if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+})();
+</script>
 </body>
 </html>
